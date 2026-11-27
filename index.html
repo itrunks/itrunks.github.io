@@ -13,16 +13,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://itrunks.github.io/og.png">
 <meta name="theme-color" content="#07080c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307080c'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' font-style='italic' fill='%23f5c26b' text-anchor='middle'%3ERP%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307080c'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial,sans-serif' font-size='26' font-weight='700' fill='%23f5c26b' text-anchor='middle'%3ERP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#07080c; --bg2:#0d0f16; --card:rgba(255,255,255,.035); --line:rgba(255,255,255,.08);
   --text:#eceef3; --muted:#9aa1b2; --dim:#80879a;
   --gold:#f5c26b; --coral:#ff7a59; --blue:#6ea8ff; --mint:#5ee0b5;
-  --serif:"Instrument Serif",Georgia,serif; --sans:Inter,system-ui,-apple-system,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --serif:Geist,system-ui,-apple-system,sans-serif; --sans:Geist,system-ui,-apple-system,sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
   --ease:cubic-bezier(.2,.7,.1,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -213,12 +213,67 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   .r{opacity:1;transform:none}
 }
+
+/* ===== v2: professional sans + 3D icons ===== */
+body{font-feature-settings:"ss01","cv11"}
+.grid{opacity:.35;mask-image:radial-gradient(ellipse at 50% 0%,#000 5%,transparent 60%)}
+.spot{background:radial-gradient(circle,rgba(255,255,255,.035),transparent 60%)}
+.name{font-weight:600;letter-spacing:-.055em;font-size:clamp(56px,10vw,128px);line-height:.95}
+.name .w:nth-child(2) span{font-style:normal;color:var(--muted)}
+h2{font-weight:600;letter-spacing:-.04em;font-size:clamp(34px,5vw,56px);line-height:1.05}
+h2 em,.lede em{font-style:normal;color:var(--gold)}
+.lede{font-weight:400;letter-spacing:-.025em;font-size:clamp(22px,2.6vw,30px);line-height:1.35}
+.stat .n{font-weight:600;letter-spacing:-.045em}
+.job h3 .co{font-style:normal;font-weight:600;font-size:22px}
+.pj h3{font-weight:600;letter-spacing:-.035em;font-size:28px;margin:12px 0}
+.ac .big{font-weight:600;letter-spacing:-.04em;font-size:38px}
+.contact h2{font-size:clamp(44px,7.5vw,96px)}
+.mail{font-style:normal;font-weight:500;letter-spacing:-.02em}
+.sc-big{font-weight:600;letter-spacing:-.04em;font-size:40px}
+
+/* app-icon tiles */
+.app{--s:56px;width:var(--s);height:var(--s);border-radius:23%;display:grid;place-items:center;flex:none;
+  background:linear-gradient(160deg,rgba(255,255,255,.26),rgba(255,255,255,0) 48%),var(--c,#222);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 -2px 6px rgba(0,0,0,.25),0 14px 28px -8px rgba(0,0,0,.6)}
+.app i{width:54%;height:54%;background:var(--g,#fff);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+
+/* hero 3D orbit */
+.stage{position:relative;justify-self:center;width:460px;height:560px;opacity:0;animation:fadein 1.2s .4s forwards}
+.stage .phone{position:absolute;left:50%;top:50%;margin:-245px 0 0 -120px;width:240px;height:490px;opacity:1;animation:float 7s ease-in-out infinite;z-index:50;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 50px 90px -20px rgba(0,0,0,.85)}
+.ring{position:absolute;inset:0}
+.ring .app{position:absolute;left:50%;top:50%;margin:-28px 0 0 -28px;will-change:transform,opacity}
+
+/* 3D tool banner */
+.banner{padding:70px 0 40px;overflow:hidden;perspective:1100px;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.banner-tilt{transform:rotateX(22deg) rotateZ(-4deg) scale(1.08);transform-style:preserve-3d;display:grid;gap:18px}
+.lane{display:flex;gap:18px;width:max-content;will-change:transform}
+.chipapp{display:flex;align-items:center;gap:14px;padding:10px 20px 10px 10px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.chipapp .app{--s:44px}
+.chipapp span{font-size:15px;font-weight:500;color:#d6d9e1;white-space:nowrap}
+
+/* project banners */
+.pj{padding-top:0}
+.pj-banner{height:210px;margin:0 -30px 26px;border-bottom:1px solid var(--line);perspective:700px;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/16px 16px}
+.iso{transform-style:preserve-3d;transform:translateY(26px) rotateX(52deg) rotateZ(-38deg);display:grid;grid-template-columns:repeat(3,74px);gap:16px;transition:transform .8s var(--ease)}
+.iso .app{--s:74px;transform:translateZ(var(--z,0px));transition:transform .7s var(--ease)}
+.pj:hover .iso{transform:translateY(26px) rotateX(46deg) rotateZ(-30deg)}
+.pj:hover .iso .app{transform:translateZ(calc(var(--z,0px) + 26px))}
+
+@media (max-width:900px){
+  .stage{display:block;width:100%;height:440px;margin-top:8px}
+  .stage .phone{display:block;width:190px;height:390px;margin:-195px 0 0 -95px;border-radius:38px;padding:9px}
+  .stage .screen{border-radius:30px;padding:36px 12px 12px}
+  .stage .sc-big{font-size:30px}.stage .bars{height:58px;margin:12px 0}.stage .tile{font-size:10px;padding:7px;margin-bottom:6px}.stage .tile .ic{width:22px;height:22px}.stage .sc-title{font-size:9px}.stage .tile small{display:none}.stage .tile:nth-of-type(3){display:none}
+  .ring .app{--s:44px;margin:-22px 0 0 -22px}
+  .chipapp .app{--s:38px}
+}
+@media (prefers-reduced-motion:reduce){.lane{transform:none!important}}
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<div class="bg"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
-<div class="grid"></div><div class="grain"></div>
+<div class="grid"></div>
 <div class="spot" id="spot"></div>
 
 <nav>
@@ -245,7 +300,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       </div>
       <div class="loc">◎ CHENNAI, INDIA &nbsp;·&nbsp; CURRENTLY @ CARTRACK</div>
     </div>
-    <div class="phone" aria-hidden="true">
+    <div class="stage" id="stage" aria-hidden="true"><div class="ring" id="ring"></div>
+    <div class="phone">
       <div class="screen">
         <div class="island"></div>
         <div class="sc-title">Fleet · Crash-free users</div>
@@ -258,7 +314,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         <div class="tile" style="animation-delay:1.9s"><span class="ic" style="background:rgba(110,168,255,.15)">⚡︎</span><div>White-label builds<small>one-push release</small></div></div>
         <div class="tile" style="animation-delay:2.1s"><span class="ic" style="background:rgba(245,194,107,.15)">✦</span><div>Claude review passed<small>engineer approved</small></div></div>
       </div>
-    </div>
+    </div></div>
   </div>
   <div class="scroll-hint"></div>
 </header>
@@ -286,10 +342,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="track">
-  <span>Swift</span><b>✦</b><span>SwiftUI</span><b>✦</b><span>Objective-C</span><b>✦</b><span>Modular Architecture</span><b>✦</b><span>RxSwift MVVM</span><b>✦</b><span>fastlane</span><b>✦</b><span>Claude API</span><b>✦</b><span>AI Agents</span><b>✦</b><span>LangGraph</span><b>✦</b><span>RAG</span><b>✦</b><span>Kotlin Multiplatform</span><b>✦</b><span>Flutter</span><b>✦</b>
-  <span>Swift</span><b>✦</b><span>SwiftUI</span><b>✦</b><span>Objective-C</span><b>✦</b><span>Modular Architecture</span><b>✦</b><span>RxSwift MVVM</span><b>✦</b><span>fastlane</span><b>✦</b><span>Claude API</span><b>✦</b><span>AI Agents</span><b>✦</b><span>LangGraph</span><b>✦</b><span>RAG</span><b>✦</b><span>Kotlin Multiplatform</span><b>✦</b><span>Flutter</span><b>✦</b>
-</div></div>
+<div class="banner" aria-label="Tools I use daily"><div class="banner-tilt"><div class="lane" data-dir="1"></div><div class="lane" data-dir="-1"></div></div></div>
 
 <section id="work">
   <div class="wrap">
@@ -384,14 +437,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <h2 class="r">Things I've <em>built</em> lately.</h2>
     <div class="projects">
       <article class="pj r">
-        <div class="glow" style="background:#5ee0b5"></div>
+        <div class="pj-banner" data-icons="swift,xcode,claude,firebase,kotlin,jetpackcompose"></div>
         <div class="kind">AI iOS App · 2026</div>
         <h3>CalorieLens</h3>
         <p>A SwiftUI app for iPhone and iPad that estimates calories from a meal photo using Claude vision, with structured output streamed over Server-Sent Events. API keys stay server-side in Firebase Cloud Functions, requests are verified with App Attest and rate-limited, and a companion Compose app shares a Kotlin Multiplatform module.</p>
         <div class="tags"><span class="tag">SwiftUI</span><span class="tag">SwiftData</span><span class="tag">Claude Vision</span><span class="tag">KMP</span></div>
       </article>
       <article class="pj r d1">
-        <div class="glow" style="background:#f5c26b"></div>
+        <div class="pj-banner" data-icons="claude,anthropic,python,git,github"></div>
         <div class="kind">Claude Agent Plugin · Open source</div>
         <h3>Equity Research India</h3>
         <p>An agent plugin with 21 skills and scheduled agents that read mail and statements, keep a private ledger and report only what changed, with token-efficient prompts and prompt-injection-aware input handling.</p>
@@ -399,7 +452,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         <a class="lnk" href="https://github.com/itrunks/equity-research-india" target="_blank" rel="noopener">View on GitHub <span>→</span></a>
       </article>
       <article class="pj r d2">
-        <div class="glow" style="background:#6ea8ff"></div>
+        <div class="pj-banner" data-icons="react,expo,langchain,ollama,firebase"></div>
         <div class="kind">Grounded AI Agent · Learning project</div>
         <h3>Motivo</h3>
         <p>A React Native car-research app with a prototype LangChain / LangGraph agent on an Ollama model: intent extraction, read-only server tools, source-attributed retrieval and a validator that rejects uncited claims.</p>
@@ -473,6 +526,59 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     };
     setTimeout(step, 2200);
   }
+
+
+  // ===== v2: tool icons =====
+  const C = {xcode:['#147EFB','Xcode'],swift:['#F05138','Swift'],apple:['#1d1d1f','iOS'],appstore:['#0D96F6','App Store'],firebase:['#FFCA28','Firebase','#1f1f1f'],
+    gitlab:['#FC6D26','GitLab CI'],fastlane:['#0b1b12','fastlane','#00F200'],kotlin:['#7F52FF','Kotlin'],flutter:['#02569B','Flutter'],android:['#3DDC84','Android','#0b2a17'],
+    jetpackcompose:['#2a3b7a','Jetpack Compose','#8fb3ff'],anthropic:['#191919','Anthropic','#f3efe6'],claude:['#D97757','Claude'],langchain:['#1C3C3C','LangChain'],
+    ollama:['#f4f4f4','Ollama','#111'],python:['#3776AB','Python','#FFD43B'],ruby:['#CC342D','Ruby'],git:['#F05032','Git'],github:['#24292f','GitHub'],react:['#20232a','React Native','#61DAFB'],
+    expo:['#000020','Expo'],sqlite:['#003B57','SQLite'],stackoverflow:['#F58025','Stack Overflow'],slack:['#4A154B','Slack']};
+  const app = (k, size) => { const [c, , g] = C[k]; const d = document.createElement('div'); d.className = 'app';
+    d.style.cssText = `--c:${c};${g ? `--g:${g};` : ''}--m:url(icons/${k}.svg);${size ? `--s:${size}px` : ''}`; d.innerHTML = '<i></i>'; return d; };
+
+  // hero orbit (true depth sort around the phone)
+  const ring = document.getElementById('ring'), stage = document.getElementById('stage');
+  const orbit = ['xcode','swift','claude','firebase','gitlab','fastlane','kotlin','flutter','appstore','python','langchain','apple'];
+  const nodes = orbit.map((k, i) => { const d = app(k); ring.appendChild(d); return { d, a: i / orbit.length * Math.PI * 2, y: (i % 3 - 1) * 70 }; });
+  let tiltX = .32, tiltY = 0, tx = .32, ty = 0, t = 0;
+  stage.addEventListener('pointermove', e => { const b = stage.getBoundingClientRect(); ty = ((e.clientX - b.left) / b.width - .5) * .5; tx = .32 + ((e.clientY - b.top) / b.height - .5) * .4; });
+  stage.addEventListener('pointerleave', () => { tx = .32; ty = 0; });
+  const P = 900;
+  const frame = () => {
+    t += reduce ? 0 : .0042; tiltX += (tx - tiltX) * .06; tiltY += (ty - tiltY) * .06;
+    const R = Math.min(stage.clientWidth * .42, 192);
+    nodes.forEach(n => {
+      const a = n.a + t + tiltY; let x = Math.cos(a) * R, z = Math.sin(a) * R, y = n.y * .5;
+      const y2 = y * Math.cos(tiltX) - z * Math.sin(tiltX), z2 = y * Math.sin(tiltX) + z * Math.cos(tiltX);
+      const k = P / (P - z2);
+      n.d.style.transform = `translate3d(${x * k}px,${y2 * k}px,0) scale(${k * .95})`;
+      n.d.style.zIndex = z2 > 0 ? 60 + Math.round(z2) : 10 + Math.round(z2 / 10 + 30);
+      n.d.style.opacity = (0.45 + 0.55 * ((z2 / R) + 1) / 2).toFixed(2);
+      n.d.style.filter = z2 < -R * .3 ? 'blur(1.2px)' : 'none';
+    });
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+
+  // 3D banner lanes
+  const laneSets = [['xcode','swift','apple','appstore','fastlane','gitlab','firebase','sqlite','stackoverflow','slack','git','github'],
+                    ['claude','anthropic','langchain','ollama','python','ruby','kotlin','jetpackcompose','flutter','android','react','expo']];
+  document.querySelectorAll('.lane').forEach((lane, li) => {
+    const make = () => laneSets[li].forEach(k => { const w = document.createElement('div'); w.className = 'chipapp'; w.appendChild(app(k)); const sp = document.createElement('span'); sp.textContent = C[k][1]; w.appendChild(sp); lane.appendChild(w); });
+    make(); make();
+    if (reduce) return;
+    let x = li ? -lane.scrollWidth / 2 : 0; const dir = +lane.dataset.dir, sp = .35;
+    const run = () => { x -= dir * sp; const half = lane.scrollWidth / 2; if (x <= -half) x += half; if (x > 0) x -= half; lane.style.transform = `translateX(${x}px)`; requestAnimationFrame(run); };
+    requestAnimationFrame(run);
+  });
+
+  // isometric project banners
+  document.querySelectorAll('.pj-banner').forEach(b => {
+    const g = document.createElement('div'); g.className = 'iso';
+    b.dataset.icons.split(',').forEach((k, i) => { const a = app(k); a.style.setProperty('--z', [18, 34, 10, 26, 40, 14][i % 6] + 'px'); g.appendChild(a); });
+    b.appendChild(g);
+  });
 
   // scroll progress, timeline fill, nav active
   const prog = document.getElementById('progress'), tl = document.getElementById('tl'), fill = document.getElementById('tlfill');
