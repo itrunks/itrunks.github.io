@@ -147,6 +147,13 @@ h2 em{color:var(--gold)}
 .chip{font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#cfd3dd;transition:background .25s,color .25s,border-color .25s}
 .chip:hover{background:var(--gold);color:#111;border-color:var(--gold)}
 
+.sk.ai{grid-column:1/-1;border-color:rgba(245,194,107,.22);background:linear-gradient(135deg,rgba(245,194,107,.06),rgba(255,255,255,.02) 50%)}
+.sk.ai h4{font-size:18px;flex-wrap:wrap;margin-bottom:22px}
+.ai-sub{font-size:13px;font-weight:400;color:var(--muted);width:100%;padding-left:40px;margin-top:-6px}
+.ai-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 28px}
+.ai-grid h5{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+@media (max-width:900px){.ai-grid{grid-template-columns:minmax(0,1fr)}.ai-sub{padding-left:0;margin-top:4px}}
+
 /* marquee */
 .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;overflow:hidden;white-space:nowrap;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .marquee .track{display:inline-flex;gap:48px;animation:scroll 40s linear infinite;font-family:var(--serif);font-size:30px;color:var(--dim)}
@@ -280,8 +287,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="track">
-  <span>Swift</span><b>✦</b><span>SwiftUI</span><b>✦</b><span>Objective-C</span><b>✦</b><span>Modular Architecture</span><b>✦</b><span>RxSwift MVVM</span><b>✦</b><span>fastlane</span><b>✦</b><span>Claude API</span><b>✦</b><span>LangGraph</span><b>✦</b><span>Kotlin Multiplatform</span><b>✦</b><span>Flutter</span><b>✦</b>
-  <span>Swift</span><b>✦</b><span>SwiftUI</span><b>✦</b><span>Objective-C</span><b>✦</b><span>Modular Architecture</span><b>✦</b><span>RxSwift MVVM</span><b>✦</b><span>fastlane</span><b>✦</b><span>Claude API</span><b>✦</b><span>LangGraph</span><b>✦</b><span>Kotlin Multiplatform</span><b>✦</b><span>Flutter</span><b>✦</b>
+  <span>Swift</span><b>✦</b><span>SwiftUI</span><b>✦</b><span>Objective-C</span><b>✦</b><span>Modular Architecture</span><b>✦</b><span>RxSwift MVVM</span><b>✦</b><span>fastlane</span><b>✦</b><span>Claude API</span><b>✦</b><span>AI Agents</span><b>✦</b><span>LangGraph</span><b>✦</b><span>RAG</span><b>✦</b><span>Kotlin Multiplatform</span><b>✦</b><span>Flutter</span><b>✦</b>
+  <span>Swift</span><b>✦</b><span>SwiftUI</span><b>✦</b><span>Objective-C</span><b>✦</b><span>Modular Architecture</span><b>✦</b><span>RxSwift MVVM</span><b>✦</b><span>fastlane</span><b>✦</b><span>Claude API</span><b>✦</b><span>AI Agents</span><b>✦</b><span>LangGraph</span><b>✦</b><span>RAG</span><b>✦</b><span>Kotlin Multiplatform</span><b>✦</b><span>Flutter</span><b>✦</b>
 </div></div>
 
 <section id="work">
@@ -352,8 +359,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div class="eyebrow r">Toolkit</div>
     <h2 class="r">What I work <em>with</em>.</h2>
     <div class="skills">
+      <div class="sk ai r"><h4><i>✦</i>AI &amp; LLM <span class="ai-sub">Building LLM features and AI agents, from prototype to production</span></h4>
+        <div class="ai-grid">
+          <div><h5>Models &amp; APIs</h5><div class="chips"><span class="chip">Claude API (Anthropic)</span><span class="chip">LLM Integration</span><span class="chip">Vision / Multimodal Input</span><span class="chip">Structured Output (JSON)</span><span class="chip">Streaming (SSE)</span><span class="chip">Ollama</span><span class="chip">Open-weight Models</span></div></div>
+          <div><h5>Agents</h5><div class="chips"><span class="chip">AI Agents</span><span class="chip">Agentic Workflows</span><span class="chip">Multi-step Agents</span><span class="chip">Tool Calling</span><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">Intent Extraction</span><span class="chip">Scheduled Agents</span><span class="chip">Claude Agent Plugins &amp; Skills</span></div></div>
+          <div><h5>Retrieval &amp; Grounding</h5><div class="chips"><span class="chip">Retrieval (RAG)</span><span class="chip">Source-attributed Answers</span><span class="chip">Citation Validation</span><span class="chip">Grounded Responses</span></div></div>
+          <div><h5>Prompting</h5><div class="chips"><span class="chip">Prompt Engineering</span><span class="chip">Token-efficient Prompting</span></div></div>
+          <div><h5>Safety &amp; Production</h5><div class="chips"><span class="chip">Guardrails</span><span class="chip">Output Validation</span><span class="chip">Prompt-injection Defence</span><span class="chip">Server-side API Keys</span><span class="chip">App Attest</span><span class="chip">Per-user Rate Limiting</span><span class="chip">Human Review</span></div></div>
+          <div><h5>AI in Engineering</h5><div class="chips"><span class="chip">Claude Code</span><span class="chip">AI-assisted Refactoring</span><span class="chip">AI Test Generation</span><span class="chip">AI Code Review</span></div></div>
+        </div>
+      </div>
       <div class="sk r"><h4><i></i>iOS</h4><div class="chips"><span class="chip">Swift</span><span class="chip">Objective-C</span><span class="chip">SwiftUI</span><span class="chip">UIKit</span><span class="chip">async/await</span><span class="chip">GCD</span><span class="chip">MVVM</span><span class="chip">RxSwift</span><span class="chip">Modular Architecture</span><span class="chip">SPM</span><span class="chip">CocoaPods</span><span class="chip">SwiftData</span><span class="chip">Core Data</span><span class="chip">SQLite</span><span class="chip">WidgetKit</span><span class="chip">MapKit</span></div></div>
-      <div class="sk r d1"><h4><i>✦</i>AI &amp; LLM</h4><div class="chips"><span class="chip">Claude API</span><span class="chip">Prompt Engineering</span><span class="chip">Structured Output</span><span class="chip">Streaming (SSE)</span><span class="chip">Agentic Workflows</span><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">RAG</span><span class="chip">Tool Calling</span><span class="chip">Guardrails</span><span class="chip">Claude Code</span></div></div>
       <div class="sk r d2"><h4><i>⚙︎</i>CI/CD &amp; Automation</h4><div class="chips"><span class="chip">fastlane</span><span class="chip">GitLab CI</span><span class="chip">Webhooks</span><span class="chip">Release Automation</span><span class="chip">Code Signing</span><span class="chip">TestFlight</span><span class="chip">App Store Connect</span><span class="chip">White-label Builds</span><span class="chip">Python</span><span class="chip">Ruby</span><span class="chip">Shell</span></div></div>
       <div class="sk r"><h4><i>🔒</i>Security</h4><div class="chips"><span class="chip">Code Obfuscation</span><span class="chip">Keychain</span><span class="chip">Certificate Pinning</span><span class="chip">Encryption</span><span class="chip">Jailbreak Detection</span><span class="chip">Face ID / Touch ID</span><span class="chip">App Attest</span></div></div>
       <div class="sk r d1"><h4><i>◎</i>Quality &amp; Backend</h4><div class="chips"><span class="chip">XCTest</span><span class="chip">Instruments</span><span class="chip">Crashlytics</span><span class="chip">SwiftLint</span><span class="chip">Code Review</span><span class="chip">REST</span><span class="chip">Firebase</span><span class="chip">Cloud Functions</span></div></div>
