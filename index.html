@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raja Pichai · Lead iOS Engineer</title>
+<meta name="description" content="Lead iOS Engineer with 10+ years shipping native iOS apps in Swift and Objective-C, now building LLM features and AI agents.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://itrunks.github.io/">
+<meta property="og:title" content="Raja Pichai · Lead iOS Engineer">
+<meta property="og:description" content="10+ years shipping native iOS apps. Swift, SwiftUI, mobile architecture, CI/CD, and LLM-powered features.">
+<meta property="og:image" content="https://itrunks.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://itrunks.github.io/og.png">
+<meta name="theme-color" content="#07080c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307080c'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' font-style='italic' fill='%23f5c26b' text-anchor='middle'%3ERP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080c; --bg2:#0d0f16; --card:rgba(255,255,255,.035); --line:rgba(255,255,255,.08);
+  --text:#eceef3; --muted:#9aa1b2; --dim:#80879a;
+  --gold:#f5c26b; --coral:#ff7a59; --blue:#6ea8ff; --mint:#5ee0b5;
+  --serif:"Instrument Serif",Georgia,serif; --sans:Inter,system-ui,-apple-system,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--gold);color:#111}
+
+/* background */
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.38;animation:drift 22s var(--ease) infinite alternate}
+.orb.a{width:520px;height:520px;background:radial-gradient(circle,#ff7a59,transparent 65%);top:-140px;left:-120px}
+.orb.b{width:600px;height:600px;background:radial-gradient(circle,#3b6cff,transparent 65%);top:30%;right:-220px;animation-duration:28s;opacity:.28}
+.orb.c{width:420px;height:420px;background:radial-gradient(circle,#f5c26b,transparent 65%);bottom:-160px;left:30%;animation-duration:32s;opacity:.18}
+@keyframes drift{to{transform:translate(80px,60px) scale(1.15)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.grid{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 70%);opacity:.5}
+.spot{position:fixed;width:460px;height:460px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(245,194,107,.09),transparent 60%);transform:translate(-50%,-50%);transition:opacity .3s}
+
+/* nav */
+nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:4px;padding:6px;border:1px solid var(--line);border-radius:999px;background:rgba(10,11,16,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+nav a{font-size:13px;color:var(--muted);padding:8px 14px;border-radius:999px;transition:color .25s,background .25s}
+nav a:hover,nav a.on{color:var(--text);background:rgba(255,255,255,.07)}
+nav a.cta{color:#111;background:var(--gold);font-weight:500}
+.progress{position:fixed;top:0;left:0;height:2px;z-index:60;background:linear-gradient(90deg,var(--coral),var(--gold));width:0}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+section{padding:120px 0}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,68px);line-height:1.02;letter-spacing:-.01em;margin-bottom:56px}
+h2 em{color:var(--gold)}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:140px 0 80px;position:relative}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);border:1px solid var(--line);padding:7px 14px 7px 10px;border-radius:999px;background:var(--card);margin-bottom:34px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(94,224,181,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(94,224,181,0)}100%{box-shadow:0 0 0 0 rgba(94,224,181,0)}}
+.name{font-family:var(--serif);font-weight:400;font-size:clamp(64px,12vw,156px);line-height:.92;letter-spacing:-.03em}
+.name .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .04em .14em;margin-bottom:-.14em}
+.name .w span{display:inline-block;transform:translateY(105%);animation:rise 1.1s var(--ease) forwards}
+.name .w:nth-child(2) span{animation-delay:.12s;font-style:italic;color:var(--gold)}
+@keyframes rise{to{transform:none}}
+.role{margin-top:30px;font-size:clamp(19px,2.4vw,26px);color:var(--muted);font-weight:300;max-width:760px}
+.role b{color:var(--text);font-weight:500}
+.typed{font-family:var(--mono);font-size:.82em;color:var(--blue)}
+.typed::after{content:"▍";color:var(--gold);margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--card);transition:transform .35s var(--ease),background .3s,border-color .3s}
+.btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.07)}
+.btn.primary{background:var(--text);color:#0a0b10;border-color:transparent}
+.btn.primary:hover{background:#fff}
+.btn svg{width:16px;height:16px}
+.loc{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:26px;letter-spacing:.06em}
+.scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);width:22px;height:36px;border:1px solid var(--dim);border-radius:12px}
+.scroll-hint::after{content:"";position:absolute;left:50%;top:7px;width:2px;height:7px;margin-left:-1px;border-radius:2px;background:var(--gold);animation:wheel 1.8s infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+
+/* phone mock */
+.hero-grid>div{min-width:0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:40px;align-items:center;width:100%}
+.phone{justify-self:center;width:250px;height:510px;border-radius:46px;padding:11px;background:linear-gradient(145deg,#2a2d36,#0f1015);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px -20px rgba(0,0,0,.8);transform:rotate(6deg);animation:float 7s ease-in-out infinite;opacity:0;animation:float 7s ease-in-out infinite,fadein 1.2s .5s forwards}
+@keyframes float{50%{transform:rotate(6deg) translateY(-14px)}}
+@keyframes fadein{to{opacity:1}}
+.screen{width:100%;height:100%;border-radius:36px;background:linear-gradient(170deg,#141824,#0a0c12);overflow:hidden;position:relative;padding:44px 16px 16px}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:84px;height:24px;border-radius:20px;background:#000}
+.sc-title{font-size:11px;color:var(--dim);font-family:var(--mono)}
+.sc-big{font-family:var(--serif);font-size:44px;line-height:1;margin:6px 0 2px;color:var(--mint)}
+.sc-sub{font-size:11px;color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:5px;height:84px;margin:20px 0 18px}
+.bars i{flex:1;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,var(--gold),var(--coral));transform-origin:bottom;transform:scaleY(0);animation:grow 1s var(--ease) forwards}
+@keyframes grow{to{transform:scaleY(1)}}
+.tile{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-bottom:8px;font-size:11px;opacity:0;transform:translateY(8px);animation:tilein .6s var(--ease) forwards}
+@keyframes tilein{to{opacity:1;transform:none}}
+.tile .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12px}
+.tile small{display:block;color:var(--dim);font-size:10px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:24px;background:var(--card);overflow:hidden}
+.stat{padding:34px 28px;border-right:1px solid var(--line);position:relative}
+.stat:last-child{border-right:0}
+.stat .n{font-family:var(--serif);font-size:clamp(40px,5vw,58px);line-height:1;letter-spacing:-.02em}
+.stat .n span{color:var(--gold)}
+.stat p{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.lede{font-family:var(--serif);font-size:clamp(26px,3vw,36px);line-height:1.25;color:var(--text)}
+.lede em{color:var(--gold)}
+.about-body p{color:var(--muted);margin-bottom:18px;font-size:16px}
+.about-body p b{color:var(--text);font-weight:500}
+
+/* timeline */
+.tl{position:relative;padding-left:36px}
+.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.tl .fill{position:absolute;left:6px;top:8px;width:1px;background:linear-gradient(var(--gold),var(--coral));height:0}
+.job{position:relative;padding:0 0 64px}
+.job::before{content:"";position:absolute;left:-36px;top:9px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--dim);transition:border-color .5s,box-shadow .5s}
+.job.in::before{border-color:var(--gold);background:var(--gold)}
+.job-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline}
+.job h3{font-size:22px;font-weight:500;letter-spacing:-.01em}
+.job h3 .co{font-family:var(--serif);font-style:italic;font-weight:400;font-size:26px;color:var(--gold)}
+.job .when{font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.04em}
+.job .where{font-size:13px;color:var(--dim);margin-top:2px}
+.job ul{list-style:none;margin-top:18px;display:grid;gap:10px;max-width:860px}
+.job li{color:var(--muted);font-size:15px;padding-left:22px;position:relative}
+.job li::before{content:"";position:absolute;left:0;top:11px;width:10px;height:1px;background:var(--gold)}
+.job li b{color:var(--text);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tag{font-family:var(--mono);font-size:11px;color:var(--muted);padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.sk{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:26px;position:relative;overflow:hidden;transition:border-color .4s,transform .5s var(--ease)}
+.sk:hover{border-color:rgba(245,194,107,.35);transform:translateY(-4px)}
+.sk::after{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(245,194,107,.08),transparent 40%);opacity:0;transition:opacity .4s;pointer-events:none}
+.sk:hover::after{opacity:1}
+.sk h4{font-size:15px;font-weight:500;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sk h4 i{font-style:normal;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:rgba(255,255,255,.05);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#cfd3dd;transition:background .25s,color .25s,border-color .25s}
+.chip:hover{background:var(--gold);color:#111;border-color:var(--gold)}
+
+/* marquee */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;overflow:hidden;white-space:nowrap;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee .track{display:inline-flex;gap:48px;animation:scroll 40s linear infinite;font-family:var(--serif);font-size:30px;color:var(--dim)}
+.marquee .track span:nth-child(3n+1){color:var(--text);font-style:italic}
+.marquee .track b{color:var(--gold);font-weight:400}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pj{border:1px solid var(--line);border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));padding:30px;display:flex;flex-direction:column;min-height:400px;position:relative;overflow:hidden;transition:transform .6s var(--ease),border-color .4s}
+.pj:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.18)}
+.pj .glow{position:absolute;width:260px;height:260px;border-radius:50%;filter:blur(60px);opacity:.35;top:-120px;right:-100px;transition:opacity .5s}
+.pj:hover .glow{opacity:.6}
+.pj .kind{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.pj h3{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.05;margin:14px 0 14px}
+.pj p{color:var(--muted);font-size:14.5px;flex:1}
+.pj .tags{margin-top:22px}
+.pj a.lnk{margin-top:20px;font-size:13px;color:var(--text);display:inline-flex;gap:8px;align-items:center}
+.pj a.lnk span{transition:transform .3s var(--ease)}
+.pj a.lnk:hover span{transform:translateX(4px)}
+
+/* achievements */
+.ach{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.ac{padding:28px;border-radius:22px;border:1px solid var(--line);background:var(--card);display:flex;gap:20px;align-items:flex-start}
+.ac .big{font-family:var(--serif);font-size:44px;line-height:1;color:var(--gold);min-width:90px}
+.ac h4{font-size:16px;font-weight:500;margin-bottom:6px}
+.ac p{font-size:14px;color:var(--muted)}
+
+/* edu */
+.edu{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:16px}
+
+/* contact */
+.contact{text-align:center;padding:160px 0 120px}
+.contact h2{font-size:clamp(52px,9vw,120px);margin-bottom:28px}
+.contact p{color:var(--muted);max-width:520px;margin:0 auto 40px;font-size:17px}
+.contact .meta{justify-content:center}
+.mail{font-family:var(--serif);font-style:italic;font-size:clamp(24px,3.4vw,40px);display:inline-block;margin-bottom:38px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .6s var(--ease)}
+.mail:hover{background-size:100% 1px;color:var(--gold)}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:12px;color:var(--dim);font-family:var(--mono)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* reveal */
+.r{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.r.in{opacity:1;transform:none}
+.r.d1{transition-delay:.08s}.r.d2{transition-delay:.16s}.r.d3{transition-delay:.24s}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}.phone{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .about,.edu{grid-template-columns:1fr;gap:32px}
+  .projects{grid-template-columns:1fr}.pj{min-height:0}
+  .ach{grid-template-columns:1fr}
+  nav a:not(.cta):not(.keep){display:none}
+  section{padding:90px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .r{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="bg"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
+<div class="grid"></div><div class="grain"></div>
+<div class="spot" id="spot"></div>
+
+<nav>
+  <a href="#about" class="keep">About</a>
+  <a href="#work">Experience</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects" class="keep">Projects</a>
+  <a href="#contact" class="cta">Contact</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="status"><span class="dot"></span>Open to Lead / Staff iOS roles</div>
+      <h1 class="name"><span class="w"><span>Raja</span></span> <span class="w"><span>Pichai</span></span></h1>
+      <p class="role"><b>Lead iOS Engineer</b> with 10+ years shipping native apps. I build<span class="typed" id="typed" style="display:block;min-height:1.5em">Swift &amp; SwiftUI apps</span></p>
+      <div class="meta">
+        <a class="btn primary" href="#contact">Get in touch
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="https://www.linkedin.com/in/raja-pichai" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4 0-3.2-1.95-3.2S12.8 13.5 12.8 15.1V21H9z"/></svg>LinkedIn</a>
+        <a class="btn" href="https://github.com/itrunks" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+      </div>
+      <div class="loc">◎ CHENNAI, INDIA &nbsp;·&nbsp; CURRENTLY @ CARTRACK</div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="island"></div>
+        <div class="sc-title">Fleet · Crash-free users</div>
+        <div class="sc-big">99.96%</div>
+        <div class="sc-sub">Firebase Crashlytics</div>
+        <div class="bars">
+          <i style="height:48%;animation-delay:.9s"></i><i style="height:62%;animation-delay:1s"></i><i style="height:55%;animation-delay:1.1s"></i><i style="height:74%;animation-delay:1.2s"></i><i style="height:68%;animation-delay:1.3s"></i><i style="height:86%;animation-delay:1.4s"></i><i style="height:94%;animation-delay:1.5s"></i>
+        </div>
+        <div class="tile" style="animation-delay:1.7s"><span class="ic" style="background:rgba(94,224,181,.15)">✓</span><div>TestFlight build uploaded<small>fastlane · GitLab CI</small></div></div>
+        <div class="tile" style="animation-delay:1.9s"><span class="ic" style="background:rgba(110,168,255,.15)">⚡︎</span><div>White-label builds<small>one-push release</small></div></div>
+        <div class="tile" style="animation-delay:2.1s"><span class="ic" style="background:rgba(245,194,107,.15)">✦</span><div>Claude review passed<small>engineer approved</small></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"></div>
+</header>
+
+<div class="wrap">
+  <div class="stats r">
+    <div class="stat"><div class="n"><b class="count" data-to="10">0</b><span>+</span></div><p>Years building native iOS apps</p></div>
+    <div class="stat"><div class="n"><b class="count" data-to="99.96" data-dec="2">0</b><span>%</span></div><p>Crash-free rate on Cartrack Fleet</p></div>
+    <div class="stat"><div class="n"><b class="count" data-to="3000">0</b><span>+</span></div><p>Swift files in a modular codebase I lead</p></div>
+    <div class="stat"><div class="n"><b class="count" data-to="23.3" data-dec="1">0</b><span>k</span></div><p>Stack Overflow reputation, 380+ iOS answers</p></div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow r">About</div>
+    <div class="about">
+      <p class="lede r">I turn complex mobile products into <em>fast, stable, beautifully engineered</em> iOS apps, and now I bring LLMs and AI agents into them.</p>
+      <div class="about-body r d1">
+        <p>I lead the iOS team for <b>Cartrack's fleet management app</b>: a modular Swift codebase with live maps and live-vision video. I own the architecture, code review, mentoring, security and a <b>fully automated release pipeline</b> built on fastlane, GitLab CI and webhooks.</p>
+        <p>Before that I built payments at <b>Gojek</b>, led mobile banking for <b>Consorsbank and Migros Bank</b>, and designed whole apps from scratch, from freight tracking to CRM.</p>
+        <p>Lately I've been building with the <b>Claude API</b>: vision, structured output and streaming in a shipping SwiftUI app, plus an open-source agent plugin with 21 skills.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Swift</span><b>✦</b><span>SwiftUI</span><b>✦</b><span>Objective-C</span><b>✦</b><span>Modular Architecture</span><b>✦</b><span>RxSwift MVVM</span><b>✦</b><span>fastlane</span><b>✦</b><span>Claude API</span><b>✦</b><span>LangGraph</span><b>✦</b><span>Kotlin Multiplatform</span><b>✦</b><span>Flutter</span><b>✦</b>
+  <span>Swift</span><b>✦</b><span>SwiftUI</span><b>✦</b><span>Objective-C</span><b>✦</b><span>Modular Architecture</span><b>✦</b><span>RxSwift MVVM</span><b>✦</b><span>fastlane</span><b>✦</b><span>Claude API</span><b>✦</b><span>LangGraph</span><b>✦</b><span>Kotlin Multiplatform</span><b>✦</b><span>Flutter</span><b>✦</b>
+</div></div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="eyebrow r">Experience</div>
+    <h2 class="r">A decade of <em>shipping</em>.</h2>
+    <div class="tl" id="tl">
+      <div class="fill" id="tlfill"></div>
+
+      <div class="job r">
+        <div class="job-head"><h3>Lead iOS Engineer · <span class="co">Cartrack</span></h3><span class="when">MAR 2023 — PRESENT</span></div>
+        <div class="where">Chennai, India · Fleet management &amp; vehicle tracking</div>
+        <ul>
+          <li>Lead the iOS team for the Fleet app, a <b>3,000+ file modular Swift codebase</b> with live maps and live HLS video; own planning, code review, mentoring and every App Store submission.</li>
+          <li>Raised stability to a <b>99.96% crash-free rate</b> by triaging production crashes and fixing leaks and retain cycles found with Instruments.</li>
+          <li>Refactored into separate API, framework, library, security and signal modules on <b>RxSwift MVVM</b>.</li>
+          <li>Built <b>one-push CI/CD</b>: fastlane lanes and GitLab CI handle builds, signing, white-label targets, TestFlight and App Store; GitLab and Slack webhooks remove every manual step.</li>
+          <li>Maintain the security module (obfuscation, certificate pinning, Keychain, encryption, jailbreak detection) and introduced <b>Claude Code</b> with engineer review of every AI change.</li>
+        </ul>
+        <div class="tags"><span class="tag">Swift</span><span class="tag">RxSwift</span><span class="tag">MapKit</span><span class="tag">fastlane</span><span class="tag">GitLab CI</span><span class="tag">Crashlytics</span></div>
+      </div>
+
+      <div class="job r">
+        <div class="job-head"><h3>Senior iOS Engineer · <span class="co">Gojek</span></h3><span class="when">APR 2022 — JAN 2023</span></div>
+        <ul>
+          <li>Built and integrated the <b>payment module</b> for credit cards and digital wallets; resolved production payment defects and tested every payment path with QA.</li>
+          <li>Developed cross-platform features for iOS and Android in <b>Flutter (BLoC)</b>.</li>
+        </ul>
+        <div class="tags"><span class="tag">Payments</span><span class="tag">Swift</span><span class="tag">Flutter</span></div>
+      </div>
+
+      <div class="job r">
+        <div class="job-head"><h3>Senior iOS Engineer · <span class="co">Grootan Technologies</span></h3><span class="when">OCT 2019 — APR 2022</span></div>
+        <div class="where">Chennai, India</div>
+        <ul>
+          <li>Team lead on <b>mobile banking for Consorsbank (SecurePlus) and Migros Bank</b>: the app customers use to authorise logins and transactions, with an Objective-C to Swift migration running side by side.</li>
+          <li>Built login and authentication for the <b>Istanbul Senin</b> city app with Face ID / Touch ID and one-time-code AutoFill.</li>
+          <li>Delivered 10+ client iOS apps and the <b>Mercan</b> app in Flutter; mentored juniors and raised quality with reviews and tests.</li>
+        </ul>
+        <div class="tags"><span class="tag">Banking</span><span class="tag">Objective-C → Swift</span><span class="tag">Core Data</span><span class="tag">Biometrics</span></div>
+      </div>
+
+      <div class="job r">
+        <div class="job-head"><h3>Senior iOS Developer · <span class="co">Vegus Technologies</span></h3><span class="when">MAY 2018 — JUL 2019</span></div>
+        <div class="where">Trichy, India</div>
+        <ul>
+          <li>Designed the complete architecture of the <b>AMIL Freight</b> tanker-tracking app: live tracking on MapKit and tank-level charts with CorePlot.</li>
+          <li>Migrated it from Objective-C to Swift while it kept shipping; Scrum technical lead for planning, estimation and reviews.</li>
+        </ul>
+        <div class="tags"><span class="tag">Architecture</span><span class="tag">MapKit</span><span class="tag">Scrum</span></div>
+      </div>
+
+      <div class="job r" style="padding-bottom:0">
+        <div class="job-head"><h3>Developer → Technical Lead · <span class="co">Integrass</span></h3><span class="when">SEP 2013 — MAY 2018</span></div>
+        <div class="where">Trichy, India</div>
+        <ul>
+          <li>Designed and led the company's <b>CRM and HRM mobile apps</b> from scratch: leads, employee records, attendance and leave workflows over REST APIs.</li>
+          <li>Grew from developer to technical lead, owning estimates, sprint planning and delivery, and mentoring the team.</li>
+        </ul>
+        <div class="tags"><span class="tag">Objective-C</span><span class="tag">REST</span><span class="tag">Leadership</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="padding-top:40px">
+  <div class="wrap">
+    <div class="eyebrow r">Toolkit</div>
+    <h2 class="r">What I work <em>with</em>.</h2>
+    <div class="skills">
+      <div class="sk r"><h4><i></i>iOS</h4><div class="chips"><span class="chip">Swift</span><span class="chip">Objective-C</span><span class="chip">SwiftUI</span><span class="chip">UIKit</span><span class="chip">async/await</span><span class="chip">GCD</span><span class="chip">MVVM</span><span class="chip">RxSwift</span><span class="chip">Modular Architecture</span><span class="chip">SPM</span><span class="chip">CocoaPods</span><span class="chip">SwiftData</span><span class="chip">Core Data</span><span class="chip">SQLite</span><span class="chip">WidgetKit</span><span class="chip">MapKit</span></div></div>
+      <div class="sk r d1"><h4><i>✦</i>AI &amp; LLM</h4><div class="chips"><span class="chip">Claude API</span><span class="chip">Prompt Engineering</span><span class="chip">Structured Output</span><span class="chip">Streaming (SSE)</span><span class="chip">Agentic Workflows</span><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">RAG</span><span class="chip">Tool Calling</span><span class="chip">Guardrails</span><span class="chip">Claude Code</span></div></div>
+      <div class="sk r d2"><h4><i>⚙︎</i>CI/CD &amp; Automation</h4><div class="chips"><span class="chip">fastlane</span><span class="chip">GitLab CI</span><span class="chip">Webhooks</span><span class="chip">Release Automation</span><span class="chip">Code Signing</span><span class="chip">TestFlight</span><span class="chip">App Store Connect</span><span class="chip">White-label Builds</span><span class="chip">Python</span><span class="chip">Ruby</span><span class="chip">Shell</span></div></div>
+      <div class="sk r"><h4><i>🔒</i>Security</h4><div class="chips"><span class="chip">Code Obfuscation</span><span class="chip">Keychain</span><span class="chip">Certificate Pinning</span><span class="chip">Encryption</span><span class="chip">Jailbreak Detection</span><span class="chip">Face ID / Touch ID</span><span class="chip">App Attest</span></div></div>
+      <div class="sk r d1"><h4><i>◎</i>Quality &amp; Backend</h4><div class="chips"><span class="chip">XCTest</span><span class="chip">Instruments</span><span class="chip">Crashlytics</span><span class="chip">SwiftLint</span><span class="chip">Code Review</span><span class="chip">REST</span><span class="chip">Firebase</span><span class="chip">Cloud Functions</span></div></div>
+      <div class="sk r d2"><h4><i>⇄</i>Cross-platform</h4><div class="chips"><span class="chip">Kotlin Multiplatform</span><span class="chip">Jetpack Compose</span><span class="chip">Flutter</span><span class="chip">React Native</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" style="padding-top:40px">
+  <div class="wrap">
+    <div class="eyebrow r">Selected projects</div>
+    <h2 class="r">Things I've <em>built</em> lately.</h2>
+    <div class="projects">
+      <article class="pj r">
+        <div class="glow" style="background:#5ee0b5"></div>
+        <div class="kind">AI iOS App · 2026</div>
+        <h3>CalorieLens</h3>
+        <p>A SwiftUI app for iPhone and iPad that estimates calories from a meal photo using Claude vision, with structured output streamed over Server-Sent Events. API keys stay server-side in Firebase Cloud Functions, requests are verified with App Attest and rate-limited, and a companion Compose app shares a Kotlin Multiplatform module.</p>
+        <div class="tags"><span class="tag">SwiftUI</span><span class="tag">SwiftData</span><span class="tag">Claude Vision</span><span class="tag">KMP</span></div>
+      </article>
+      <article class="pj r d1">
+        <div class="glow" style="background:#f5c26b"></div>
+        <div class="kind">Claude Agent Plugin · Open source</div>
+        <h3>Equity Research India</h3>
+        <p>An agent plugin with 21 skills and scheduled agents that read mail and statements, keep a private ledger and report only what changed, with token-efficient prompts and prompt-injection-aware input handling.</p>
+        <div class="tags"><span class="tag">Agents</span><span class="tag">Skills</span><span class="tag">Scheduling</span></div>
+        <a class="lnk" href="https://github.com/itrunks/equity-research-india" target="_blank" rel="noopener">View on GitHub <span>→</span></a>
+      </article>
+      <article class="pj r d2">
+        <div class="glow" style="background:#6ea8ff"></div>
+        <div class="kind">Grounded AI Agent · Learning project</div>
+        <h3>Motivo</h3>
+        <p>A React Native car-research app with a prototype LangChain / LangGraph agent on an Ollama model: intent extraction, read-only server tools, source-attributed retrieval and a validator that rejects uncited claims.</p>
+        <div class="tags"><span class="tag">LangGraph</span><span class="tag">RAG</span><span class="tag">Expo</span><span class="tag">Firebase</span></div>
+        <a class="lnk" href="https://github.com/itrunks/motivo" target="_blank" rel="noopener">View on GitHub <span>→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:40px">
+  <div class="wrap">
+    <div class="eyebrow r">Recognition</div>
+    <h2 class="r">Proof, not <em>promises</em>.</h2>
+    <div class="ach">
+      <div class="ac r"><div class="big">1-push</div><div><h4>Release automation</h4><p>Commit to TestFlight and the App Store for every white-label brand through fastlane, GitLab CI and webhooks.</p></div></div>
+      <div class="ac r d1"><div class="big">23.3k</div><div><h4>Stack Overflow reputation</h4><p>380+ answers helping developers in the iOS tag.</p></div></div>
+      <div class="ac r"><div class="big">3×</div><div><h4>Best Employee of the Year</h4><p>2013–14, 2018–19 and 2020–21, plus Best Employee of the Quarter (Q4 2019–20).</p></div></div>
+      <div class="ac r d1"><div class="big">MCA</div><div><h4>SASTRA University</h4><p>Master of Computer Applications, Thanjavur, 2008–2011. English (professional) · Tamil (native).</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow r" style="justify-content:center">Contact</div>
+    <h2 class="r">Let's build <em>something</em>.</h2>
+    <p class="r d1">Open to Lead and Staff iOS roles, mobile architecture work and AI-powered app features.</p>
+    <a class="mail r d2" href="mailto:rajapichai.p@gmail.com">rajapichai.p@gmail.com</a>
+    <div class="meta r d3">
+      <a class="btn primary" href="mailto:rajapichai.p@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/raja-pichai" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/itrunks" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Raja Pichai</span><span>Built by hand · Chennai</span></div></footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .14, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.r').forEach(el => io.observe(el));
+
+  // counters
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const el = e.target, to = +el.dataset.to, dec = +(el.dataset.dec || 0), t0 = performance.now(), dur = reduce ? 1 : 1800;
+    const fmt = v => dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US');
+    const tick = t => { const p = Math.min((t - t0) / dur, 1), k = 1 - Math.pow(1 - p, 4); el.textContent = fmt(to * k); if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }), { threshold: .6 });
+  document.querySelectorAll('.count').forEach(el => cio.observe(el));
+
+  // typing roles
+  const roles = ['Swift & SwiftUI apps', 'modular iOS architecture', 'one-push CI/CD pipelines', 'secure banking & payments', 'LLM features & AI agents'];
+  const typed = document.getElementById('typed');
+  if (!reduce) {
+    let i = 0, j = roles[0].length, del = true;
+    const step = () => {
+      const w = roles[i];
+      typed.textContent = w.slice(0, j);
+      if (del) { if (j-- <= 0) { del = false; i = (i + 1) % roles.length; j = 0; } return setTimeout(step, j === w.length - 1 ? 1600 : 32); }
+      if (j++ >= roles[i].length) { del = true; return setTimeout(step, 1900); }
+      setTimeout(step, 62);
+    };
+    setTimeout(step, 2200);
+  }
+
+  // scroll progress, timeline fill, nav active
+  const prog = document.getElementById('progress'), tl = document.getElementById('tl'), fill = document.getElementById('tlfill');
+  const navs = [...document.querySelectorAll('nav a')], secs = navs.map(a => document.querySelector(a.getAttribute('href')));
+  const onScroll = () => {
+    const h = document.documentElement, y = h.scrollTop;
+    prog.style.width = (y / (h.scrollHeight - h.clientHeight) * 100) + '%';
+    const r = tl.getBoundingClientRect(), p = Math.min(Math.max((innerHeight * .6 - r.top) / r.height, 0), 1);
+    fill.style.height = (p * (r.height - 16)) + 'px';
+    let cur = -1; secs.forEach((s, k) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) cur = k; });
+    navs.forEach((a, k) => a.classList.toggle('on', k === cur && !a.classList.contains('cta')));
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // cursor spotlight + card glow
+  const spot = document.getElementById('spot');
+  if (matchMedia('(pointer:fine)').matches && !reduce) {
+    addEventListener('pointermove', e => { spot.style.left = e.clientX + 'px'; spot.style.top = e.clientY + 'px'; });
+    document.querySelectorAll('.sk').forEach(c => c.addEventListener('pointermove', e => {
+      const b = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - b.left) + 'px'); c.style.setProperty('--my', (e.clientY - b.top) + 'px');
+    }));
+    // subtle tilt on project cards
+    document.querySelectorAll('.pj').forEach(c => {
+      c.addEventListener('pointermove', e => { const b = c.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
+        c.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-6px)`; });
+      c.addEventListener('pointerleave', () => c.style.transform = '');
+    });
+  } else spot.style.opacity = 0;
+})();
+</script>
+</body>
+</html>
