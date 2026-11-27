@@ -141,17 +141,17 @@ h2 em{color:var(--gold)}
 .sk:hover{border-color:rgba(245,194,107,.35);transform:translateY(-4px)}
 .sk::after{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(245,194,107,.08),transparent 40%);opacity:0;transition:opacity .4s;pointer-events:none}
 .sk:hover::after{opacity:1}
-.sk h4{font-size:15px;font-weight:500;display:flex;align-items:center;gap:10px;margin-bottom:16px}
-.sk h4 i{font-style:normal;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:rgba(255,255,255,.05);font-size:15px}
+.sk h3{font-size:15px;font-weight:500;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sk h3 i{font-style:normal;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:rgba(255,255,255,.05);font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chip{font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#cfd3dd;transition:background .25s,color .25s,border-color .25s}
 .chip:hover{background:var(--gold);color:#111;border-color:var(--gold)}
 
 .sk.ai{grid-column:1/-1;border-color:rgba(245,194,107,.22);background:linear-gradient(135deg,rgba(245,194,107,.06),rgba(255,255,255,.02) 50%)}
-.sk.ai h4{font-size:18px;flex-wrap:wrap;margin-bottom:22px}
+.sk.ai h3{font-size:18px;flex-wrap:wrap;margin-bottom:22px}
 .ai-sub{font-size:13px;font-weight:400;color:var(--muted);width:100%;padding-left:40px;margin-top:-6px}
 .ai-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 28px}
-.ai-grid h5{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.ai-grid h4{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
 @media (max-width:900px){.ai-grid{grid-template-columns:minmax(0,1fr)}.ai-sub{padding-left:0;margin-top:4px}}
 
 /* marquee */
@@ -179,7 +179,7 @@ h2 em{color:var(--gold)}
 .ach{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .ac{padding:28px;border-radius:22px;border:1px solid var(--line);background:var(--card);display:flex;gap:20px;align-items:flex-start}
 .ac .big{font-family:var(--serif);font-size:44px;line-height:1;color:var(--gold);min-width:90px}
-.ac h4{font-size:16px;font-weight:500;margin-bottom:6px}
+.ac h3{font-size:16px;font-weight:500;margin-bottom:6px}
 .ac p{font-size:14px;color:var(--muted)}
 
 /* edu */
@@ -359,21 +359,21 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div class="eyebrow r">Toolkit</div>
     <h2 class="r">What I work <em>with</em>.</h2>
     <div class="skills">
-      <div class="sk ai r"><h4><i>✦</i>AI &amp; LLM <span class="ai-sub">Building LLM features and AI agents, from prototype to production</span></h4>
+      <div class="sk ai r"><h3><i>✦</i>AI &amp; LLM <span class="ai-sub">Building LLM features and AI agents, from prototype to production</span></h3>
         <div class="ai-grid">
-          <div><h5>Models &amp; APIs</h5><div class="chips"><span class="chip">Claude API (Anthropic)</span><span class="chip">LLM Integration</span><span class="chip">Vision / Multimodal Input</span><span class="chip">Structured Output (JSON)</span><span class="chip">Streaming (SSE)</span><span class="chip">Ollama</span><span class="chip">Open-weight Models</span></div></div>
-          <div><h5>Agents</h5><div class="chips"><span class="chip">AI Agents</span><span class="chip">Agentic Workflows</span><span class="chip">Multi-step Agents</span><span class="chip">Tool Calling</span><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">Intent Extraction</span><span class="chip">Scheduled Agents</span><span class="chip">Claude Agent Plugins &amp; Skills</span></div></div>
-          <div><h5>Retrieval &amp; Grounding</h5><div class="chips"><span class="chip">Retrieval (RAG)</span><span class="chip">Source-attributed Answers</span><span class="chip">Citation Validation</span><span class="chip">Grounded Responses</span></div></div>
-          <div><h5>Prompting</h5><div class="chips"><span class="chip">Prompt Engineering</span><span class="chip">Token-efficient Prompting</span></div></div>
-          <div><h5>Safety &amp; Production</h5><div class="chips"><span class="chip">Guardrails</span><span class="chip">Output Validation</span><span class="chip">Prompt-injection Defence</span><span class="chip">Server-side API Keys</span><span class="chip">App Attest</span><span class="chip">Per-user Rate Limiting</span><span class="chip">Human Review</span></div></div>
-          <div><h5>AI in Engineering</h5><div class="chips"><span class="chip">Claude Code</span><span class="chip">AI-assisted Refactoring</span><span class="chip">AI Test Generation</span><span class="chip">AI Code Review</span></div></div>
+          <div><h4>Models &amp; APIs</h4><div class="chips"><span class="chip">Claude API (Anthropic)</span><span class="chip">LLM Integration</span><span class="chip">Vision / Multimodal Input</span><span class="chip">Structured Output (JSON)</span><span class="chip">Streaming (SSE)</span><span class="chip">Ollama</span><span class="chip">Open-weight Models</span></div></div>
+          <div><h4>Agents</h4><div class="chips"><span class="chip">AI Agents</span><span class="chip">Agentic Workflows</span><span class="chip">Multi-step Agents</span><span class="chip">Tool Calling</span><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">Intent Extraction</span><span class="chip">Scheduled Agents</span><span class="chip">Claude Agent Plugins &amp; Skills</span></div></div>
+          <div><h4>Retrieval &amp; Grounding</h4><div class="chips"><span class="chip">Retrieval (RAG)</span><span class="chip">Source-attributed Answers</span><span class="chip">Citation Validation</span><span class="chip">Grounded Responses</span></div></div>
+          <div><h4>Prompting</h4><div class="chips"><span class="chip">Prompt Engineering</span><span class="chip">Token-efficient Prompting</span></div></div>
+          <div><h4>Safety &amp; Production</h4><div class="chips"><span class="chip">Guardrails</span><span class="chip">Output Validation</span><span class="chip">Prompt-injection Defence</span><span class="chip">Server-side API Keys</span><span class="chip">App Attest</span><span class="chip">Per-user Rate Limiting</span><span class="chip">Human Review</span></div></div>
+          <div><h4>AI in Engineering</h4><div class="chips"><span class="chip">Claude Code</span><span class="chip">AI-assisted Refactoring</span><span class="chip">AI Test Generation</span><span class="chip">AI Code Review</span></div></div>
         </div>
       </div>
-      <div class="sk r"><h4><i></i>iOS</h4><div class="chips"><span class="chip">Swift</span><span class="chip">Objective-C</span><span class="chip">SwiftUI</span><span class="chip">UIKit</span><span class="chip">async/await</span><span class="chip">GCD</span><span class="chip">MVVM</span><span class="chip">RxSwift</span><span class="chip">Modular Architecture</span><span class="chip">SPM</span><span class="chip">CocoaPods</span><span class="chip">SwiftData</span><span class="chip">Core Data</span><span class="chip">SQLite</span><span class="chip">WidgetKit</span><span class="chip">MapKit</span></div></div>
-      <div class="sk r d2"><h4><i>⚙︎</i>CI/CD &amp; Automation</h4><div class="chips"><span class="chip">fastlane</span><span class="chip">GitLab CI</span><span class="chip">Webhooks</span><span class="chip">Release Automation</span><span class="chip">Code Signing</span><span class="chip">TestFlight</span><span class="chip">App Store Connect</span><span class="chip">White-label Builds</span><span class="chip">Python</span><span class="chip">Ruby</span><span class="chip">Shell</span></div></div>
-      <div class="sk r"><h4><i>🔒</i>Security</h4><div class="chips"><span class="chip">Code Obfuscation</span><span class="chip">Keychain</span><span class="chip">Certificate Pinning</span><span class="chip">Encryption</span><span class="chip">Jailbreak Detection</span><span class="chip">Face ID / Touch ID</span><span class="chip">App Attest</span></div></div>
-      <div class="sk r d1"><h4><i>◎</i>Quality &amp; Backend</h4><div class="chips"><span class="chip">XCTest</span><span class="chip">Instruments</span><span class="chip">Crashlytics</span><span class="chip">SwiftLint</span><span class="chip">Code Review</span><span class="chip">REST</span><span class="chip">Firebase</span><span class="chip">Cloud Functions</span></div></div>
-      <div class="sk r d2"><h4><i>⇄</i>Cross-platform</h4><div class="chips"><span class="chip">Kotlin Multiplatform</span><span class="chip">Jetpack Compose</span><span class="chip">Flutter</span><span class="chip">React Native</span></div></div>
+      <div class="sk r"><h3><i></i>iOS</h3><div class="chips"><span class="chip">Swift</span><span class="chip">Objective-C</span><span class="chip">SwiftUI</span><span class="chip">UIKit</span><span class="chip">async/await</span><span class="chip">GCD</span><span class="chip">MVVM</span><span class="chip">RxSwift</span><span class="chip">Modular Architecture</span><span class="chip">SPM</span><span class="chip">CocoaPods</span><span class="chip">SwiftData</span><span class="chip">Core Data</span><span class="chip">SQLite</span><span class="chip">WidgetKit</span><span class="chip">MapKit</span></div></div>
+      <div class="sk r d2"><h3><i>⚙︎</i>CI/CD &amp; Automation</h3><div class="chips"><span class="chip">fastlane</span><span class="chip">GitLab CI</span><span class="chip">Webhooks</span><span class="chip">Release Automation</span><span class="chip">Code Signing</span><span class="chip">TestFlight</span><span class="chip">App Store Connect</span><span class="chip">White-label Builds</span><span class="chip">Python</span><span class="chip">Ruby</span><span class="chip">Shell</span></div></div>
+      <div class="sk r"><h3><i>🔒</i>Security</h3><div class="chips"><span class="chip">Code Obfuscation</span><span class="chip">Keychain</span><span class="chip">Certificate Pinning</span><span class="chip">Encryption</span><span class="chip">Jailbreak Detection</span><span class="chip">Face ID / Touch ID</span><span class="chip">App Attest</span></div></div>
+      <div class="sk r d1"><h3><i>◎</i>Quality &amp; Backend</h3><div class="chips"><span class="chip">XCTest</span><span class="chip">Instruments</span><span class="chip">Crashlytics</span><span class="chip">SwiftLint</span><span class="chip">Code Review</span><span class="chip">REST</span><span class="chip">Firebase</span><span class="chip">Cloud Functions</span></div></div>
+      <div class="sk r d2"><h3><i>⇄</i>Cross-platform</h3><div class="chips"><span class="chip">Kotlin Multiplatform</span><span class="chip">Jetpack Compose</span><span class="chip">Flutter</span><span class="chip">React Native</span></div></div>
     </div>
   </div>
 </section>
@@ -415,10 +415,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div class="eyebrow r">Recognition</div>
     <h2 class="r">Proof, not <em>promises</em>.</h2>
     <div class="ach">
-      <div class="ac r"><div class="big">1-push</div><div><h4>Release automation</h4><p>Commit to TestFlight and the App Store for every white-label brand through fastlane, GitLab CI and webhooks.</p></div></div>
-      <div class="ac r d1"><div class="big">23.3k</div><div><h4>Stack Overflow reputation</h4><p>380+ answers helping developers in the iOS tag.</p></div></div>
-      <div class="ac r"><div class="big">3×</div><div><h4>Best Employee of the Year</h4><p>2013–14, 2018–19 and 2020–21, plus Best Employee of the Quarter (Q4 2019–20).</p></div></div>
-      <div class="ac r d1"><div class="big">MCA</div><div><h4>SASTRA University</h4><p>Master of Computer Applications, Thanjavur, 2008–2011. English (professional) · Tamil (native).</p></div></div>
+      <div class="ac r"><div class="big">1-push</div><div><h3>Release automation</h3><p>Commit to TestFlight and the App Store for every white-label brand through fastlane, GitLab CI and webhooks.</p></div></div>
+      <div class="ac r d1"><div class="big">23.3k</div><div><h3>Stack Overflow reputation</h3><p>380+ answers helping developers in the iOS tag.</p></div></div>
+      <div class="ac r"><div class="big">3×</div><div><h3>Best Employee of the Year</h3><p>2013–14, 2018–19 and 2020–21, plus Best Employee of the Quarter (Q4 2019–20).</p></div></div>
+      <div class="ac r d1"><div class="big">MCA</div><div><h3>SASTRA University</h3><p>Master of Computer Applications, Thanjavur, 2008–2011. English (professional) · Tamil (native).</p></div></div>
     </div>
   </div>
 </section>
