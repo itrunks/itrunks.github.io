@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-29T17:22:28.521Z",
+        "reason": "agent: false positive, stage/quote/panel are padded with clamp() and exp rows have 17px summary padding; checked in browser screenshots"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "createdAt": "2026-11-29T17:22:28.558Z",
+        "reason": "user asked to match the reference site's style, which uses this face"
+      }
+    ]
+  }
+}
