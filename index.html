@@ -129,6 +129,13 @@ dialog::backdrop{background:rgba(10,10,12,.55);backdrop-filter:blur(6px)}
 .d-body h3{font-size:32px;margin:10px 0 14px}
 .d-body ul{padding-left:18px;color:var(--muted);font-size:15px;display:grid;gap:8px}
 .d-body li::marker{color:var(--accent)}
+.d-about{font-size:15.5px;margin-bottom:16px}
+.d-links{display:contents}
+.store{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:14px;border:1px solid var(--line);font-size:14px;font-weight:500;transition:transform .3s var(--ease)}
+.store:hover{transform:translateY(-2px)}
+.store b{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(180deg,#1ac8fc,#1d6ff2);color:#fff}
+.store b .ic{width:26px;height:26px}
+.d-note{margin-top:14px;font-size:12.5px;color:var(--dim)}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
 .chips span{font-size:13px;padding:6px 12px;border-radius:8px;background:rgba(var(--ink),.06)}
 .d-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
@@ -225,6 +232,12 @@ footer .cta-row{justify-content:flex-start;margin:0}
 .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;border-block:1px solid rgba(255,255,255,.14);margin-top:76px;padding:30px 0 40px}
 .cols ul{list-style:none;margin-top:16px;display:grid;gap:9px;font-size:15px}
 .cols a:hover{color:var(--accent-text)}
+.ic{display:inline-block;width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.soc{display:inline-flex;align-items:center;gap:10px}
+.clocks{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;padding:28px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.clocks li{display:grid;gap:6px}
+.clocks time{font:400 clamp(17px,2.6vw,30px)/1.1 var(--head);font-variant-numeric:tabular-nums}
+.clocks small{font-size:12.5px;color:#9a9a9f}
 .base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:24px}
 
 /* cursor */
@@ -250,6 +263,7 @@ html.js .rv.in{opacity:1;transform:none}
   .latest{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media (max-width:520px){.clocks{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}}
 @media (max-width:720px){
   .logo .name{display:none}
   .navs .pill:first-child a:not(.keep){display:none}
@@ -302,7 +316,7 @@ html.js .rv.in{opacity:1;transform:none}
     <span><b>3,000+</b> Swift files led</span>
   </div>
   <h1><span class="ln">iOS apps engineered</span> <span class="ln">to stay fast, stable</span> <span class="ln">and ship on time</span></h1>
-  <p>I’m <b>Raja Pichai</b>, a Lead iOS Engineer in Chennai. I own architecture and releases, and now bring LLM features and AI agents into mobile products.</p>
+  <p>I’m <b>Raja Pichai</b>, a Lead iOS Engineer in Bengaluru. I own architecture and releases, and now bring LLM features and AI agents into mobile products.</p>
   <div class="cta-row">
     <a class="btn solid" href="#contact">Get in touch →</a>
     <a class="btn" href="#work">See my work</a>
@@ -381,6 +395,8 @@ html.js .rv.in{opacity:1;transform:none}
           <summary><strong>Cartrack</strong><span>Lead iOS Engineer</span><span class="mono">2023 – Now</span></summary>
           <ul>
             <li>Lead the iOS team for the Fleet app, a 3,000+ file modular Swift codebase with live maps and live HLS video; own planning, code review, mentoring and every App Store submission.</li>
+            <li>Refactored the app into separate API, framework, library, security and signal modules on RxSwift MVVM.</li>
+            <li>Own live-vision video: live HLS on AVPlayer with automatic retry and reconnect.</li>
             <li>Raised stability to a 99.96% crash-free rate.</li>
             <li>Built one-push CI/CD with fastlane, GitLab CI and GitLab/Slack webhooks.</li>
             <li>Maintain the security module and introduced Claude Code with engineer review of every AI change.</li>
@@ -411,7 +427,8 @@ html.js .rv.in{opacity:1;transform:none}
         <details>
           <summary><strong>Integrass</strong><span>Developer → Technical Lead</span><span class="mono">2013 – 2018</span></summary>
           <ul>
-            <li>Designed and led the company’s CRM and HRM mobile apps from scratch.</li>
+            <li>Sole developer of the company’s CRM and HRM mobile apps: designed the entire architecture and built them end to end.</li>
+            <li>Also supported the PHP API configuration behind them.</li>
             <li>Grew into technical lead, owning estimates, sprint planning, delivery and mentoring.</li>
           </ul>
         </details>
@@ -528,15 +545,21 @@ html.js .rv.in{opacity:1;transform:none}
     </div>
     <div class="cols">
       <div><span class="mono">Elsewhere</span><ul>
-        <li><a href="https://www.linkedin.com/in/raja-pichai" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-        <li><a href="https://github.com/itrunks" target="_blank" rel="noopener">GitHub ↗</a></li>
+        <li><a class="soc" href="https://www.linkedin.com/in/raja-pichai" target="_blank" rel="noopener"><i class="ic" style="--m:url(icons/linkedin.svg)" aria-hidden="true"></i>LinkedIn</a></li>
+        <li><a class="soc" href="https://github.com/itrunks" target="_blank" rel="noopener"><i class="ic" style="--m:url(icons/github.svg)" aria-hidden="true"></i>GitHub</a></li>
       </ul></div>
       <div><span class="mono">On this page</span><ul>
         <li><a href="#work">Work</a></li><li><a href="#process">Process</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li>
       </ul></div>
-      <div><span class="mono">Based in</span><ul><li>Chennai, India</li><li><span id="clock">IST</span> local</li></ul></div>
+      <div><span class="mono">Based in</span><ul><li>Bengaluru, India</li></ul></div>
       <div><span class="mono">Start here</span><ul><li><a href="mailto:rajapichai.p@gmail.com">Email me ↗</a></li></ul></div>
     </div>
+    <ul class="clocks" aria-label="Current time around the world">
+      <li><span class="mono">Bengaluru</span><time data-tz="Asia/Kolkata">--:--:--</time><small></small></li>
+      <li><span class="mono">London</span><time data-tz="Europe/London">--:--:--</time><small></small></li>
+      <li><span class="mono">New York</span><time data-tz="America/New_York">--:--:--</time><small></small></li>
+      <li><span class="mono">Tokyo</span><time data-tz="Asia/Tokyo">--:--:--</time><small></small></li>
+    </ul>
     <div class="base mono"><span>© 2026 Raja Pichai</span><a href="#home">↑ Back to top</a></div>
   </div>
 </footer>
@@ -546,12 +569,14 @@ html.js .rv.in{opacity:1;transform:none}
   <div class="d-body">
     <span class="mono" id="d-kind"></span>
     <h3 id="d-title"></h3>
+    <p class="d-about" id="d-about"></p>
     <ul id="d-points"></ul>
     <div class="chips" id="d-tags"></div>
     <div class="d-actions">
-      <a class="btn solid" id="d-link" target="_blank" rel="noopener">View on GitHub ↗</a>
+      <span class="d-links" id="d-links"></span>
       <form method="dialog"><button class="btn">Close</button></form>
     </div>
+    <p class="d-note" id="d-note">The App Store listing shows the app as it is today.</p>
   </div>
 </dialog>
 

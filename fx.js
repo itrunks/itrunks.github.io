@@ -46,43 +46,60 @@
   const P = [
     { name: 'Cartrack Fleet', cats: ['ios'], art: ['map', '#e8456b', '#dfe7ea'], co: 'Cartrack', kind: 'Lead iOS Engineer', when: '2023 – Now',
       desc: 'Fleet management app with live maps and live-vision video, 99.96% crash-free.',
-      points: ['3,000+ file modular Swift codebase with live maps and live HLS video.', '99.96% crash-free rate after triaging production crashes and fixing leaks with Instruments.', 'One-push CI/CD for builds, signing, white-label targets, TestFlight and the App Store.'],
-      tags: ['Swift', 'RxSwift', 'MapKit', 'fastlane', 'GitLab CI', 'Crashlytics'] },
+      about: 'A fleet management and vehicle tracking app. I lead the iOS team for its 3,000+ file modular Swift codebase, and own planning, code review, mentoring and every App Store submission.',
+      points: ['Refactored the app into separate API, framework, library, security and signal modules on RxSwift MVVM, with consistent error handling across networking.',
+        'Own live-vision video: live HLS on AVPlayer, tuned for faster startup and fewer stalls, kept close to the live edge.',
+        'Built recovery for failed streams and network changes with automatic retry and reconnect.',
+        'Raised stability to a 99.96% crash-free rate by triaging production crashes and fixing leaks and retain cycles with Instruments.',
+        'Built the CI/CD pipeline end to end with fastlane, GitLab CI and GitLab/Slack webhooks, including multi-brand white-label targets.',
+        'Maintain the security module: obfuscation, certificate pinning, Keychain, encryption and jailbreak detection.',
+        'Improved map performance by lazy-loading map content; introduced Claude Code with engineer review of every change.'],
+      tags: ['Swift', 'RxSwift', 'AVPlayer / HLS', 'MapKit', 'fastlane', 'GitLab CI', 'Crashlytics'],
+      links: [['Cartrack', 'https://apps.apple.com/za/app/cartrack-gps-vehicle-fleet/id498444696'], ['Karooooo Fleet', 'https://apps.apple.com/za/app/karooooo-fleet/id1641064611']] },
     { name: 'CalorieLens', cats: ['ios', 'ai', 'cross'], art: ['meal', '#d97757', '#f1e6dc'], co: 'Personal', kind: 'AI iOS app', when: '2026',
       desc: 'Estimates calories from a meal photo with Claude vision, streamed into SwiftUI.',
-      points: ['SwiftUI app for iPhone and iPad with structured output streamed over Server-Sent Events.', 'API keys stay server-side in Firebase Cloud Functions; requests are verified with App Attest and rate-limited.', 'A companion Compose app shares a Kotlin Multiplatform module.'],
+      about: 'My own 0-to-1 app: take a photo of a meal and get a calorie estimate.',
+      points: ['SwiftUI app (iOS 18+, iPhone and iPad) with SwiftData and Lock Screen widgets.', 'Claude vision with structured output streamed over Server-Sent Events.', 'API keys stay server-side in Firebase Cloud Functions; requests are verified with App Attest and rate-limited.', 'A companion Compose app shares a Kotlin Multiplatform module.'],
       tags: ['SwiftUI', 'SwiftData', 'Claude Vision', 'KMP'] },
     { name: 'Equity Research India', cats: ['ai'], art: ['agent', '#5ee0b5', '#dcebe4'], co: 'Open source', kind: 'Claude agent plugin', when: '2026',
       desc: 'An agent plugin with 21 skills and scheduled agents that report only what changed.',
       points: ['Agents read mail and statements and keep a private ledger.', 'Token-efficient prompts and prompt-injection-aware input handling.'],
-      tags: ['Agents', 'Skills', 'Scheduling'], link: 'https://github.com/itrunks/equity-research-india' },
+      tags: ['Agents', 'Skills', 'Scheduling'], links: [['GitHub', 'https://github.com/itrunks/equity-research-india']] },
     { name: 'Motivo', cats: ['ai', 'cross'], art: ['graph', '#8f7bff', '#e4e1f3'], co: 'Learning project', kind: 'Grounded AI agent', when: '',
       desc: 'A React Native car-research app with a LangGraph agent that rejects uncited claims.',
       points: ['Prototype LangChain / LangGraph agent on an Ollama model.', 'Intent extraction, read-only server tools and source-attributed retrieval.', 'A validator rejects uncited claims.'],
-      tags: ['LangGraph', 'RAG', 'Expo', 'Firebase'], link: 'https://github.com/itrunks/motivo' },
+      tags: ['LangGraph', 'RAG', 'Expo', 'Firebase'], links: [['GitHub', 'https://github.com/itrunks/motivo']] },
     { name: 'Payment module', cats: ['bank', 'ios', 'cross'], art: ['pay', '#1fa65a', '#dceadf'], co: 'Gojek', kind: 'Senior iOS Engineer', when: '2022 – 2023',
       desc: 'Credit card and digital wallet payments, built, integrated and hardened.',
-      points: ['Built and integrated the payment module for credit cards and digital wallets.', 'Resolved production payment defects and tested every payment path with QA.', 'Cross-platform features for iOS and Android in Flutter (BLoC).'],
-      tags: ['Payments', 'Swift', 'Flutter'] },
+      about: 'Payments work at Gojek, the ride-hailing and on-demand services app.',
+      points: ['Built and integrated the payment module for credit cards and digital wallets.', 'Resolved payment defects in production.', 'Worked with QA on pre-release testing of every payment path.', 'Built cross-platform features for iOS and Android in Flutter (BLoC).'],
+      tags: ['Payments', 'Swift', 'Flutter', 'BLoC'],
+      links: [['Gojek', 'https://apps.apple.com/id/app/gojek/id944875099']] },
     { name: 'Consorsbank & Migros Bank', cats: ['bank', 'ios'], art: ['lock', '#2f6fd6', '#dde5f2'], co: 'Grootan', kind: 'Team lead', when: '2019 – 2022',
       desc: 'Mobile banking apps customers use to authorise logins and transactions.',
-      points: ['Mobile banking for Consorsbank (SecurePlus) and Migros Bank.', 'Objective-C to Swift migration running side by side with delivery.'],
+      about: 'I was team lead for mobile banking for Consorsbank (SecurePlus) and Migros Bank.',
+      points: ['Designed the iOS app customers use to authorise logins and transactions.', 'Built Objective-C middleware APIs with Core Data and SQLite.', 'Migrated the codebase to Swift with both languages working side by side.'],
       tags: ['Banking', 'Objective-C → Swift', 'Core Data', 'Biometrics'] },
     { name: 'Istanbul Senin', cats: ['ios'], art: ['lock', '#e8456b', '#f3dfe4'], co: 'Grootan', kind: 'City app', when: '',
       desc: 'Login and authentication with Face ID, Touch ID and one-time-code AutoFill.',
-      points: ['Built login and authentication for the city app.', 'Face ID / Touch ID and one-time-code AutoFill.'],
-      tags: ['Swift', 'Face ID', 'Touch ID'] },
+      about: 'The smart-city app of the Istanbul Metropolitan Municipality.',
+      points: ['Built the login and authentication module.', 'Face ID / Touch ID sign-in.', 'Password AutoFill and SMS one-time-code AutoFill.'],
+      tags: ['Swift', 'Face ID', 'Touch ID', 'AutoFill'],
+      links: [['İstanbul Senin', 'https://apps.apple.com/tr/app/i-stanbul-senin/id1534342254']] },
     { name: 'AMIL Freight', cats: ['ios'], art: ['chart', '#e88b2e', '#f2e7d8'], co: 'Vegus', kind: 'Tanker tracking', when: '2018 – 2019',
       desc: 'Live tanker tracking on MapKit with tank-level charts.',
-      points: ['Designed the complete architecture.', 'Live tracking on MapKit and tank-level charts with CorePlot.', 'Migrated from Objective-C to Swift while it kept shipping.'],
-      tags: ['MapKit', 'CorePlot', 'Architecture'] },
+      about: 'A tanker-tracking app I architected from scratch as lead engineer.',
+      points: ['Designed the complete architecture.', 'Live tanker tracking on MapKit and tank-level charts with CorePlot.', 'Refactored and migrated the codebase from Objective-C to Swift while it kept shipping, fixing memory leaks along the way.', 'Technical lead in Scrum: sprint planning, estimation, backlog refinement, reviews and retrospectives.'],
+      tags: ['Swift', 'Objective-C', 'MapKit', 'CorePlot', 'Scrum'],
+      links: [['Amil Freight', 'https://apps.apple.com/us/app/amil-freight/id1340510239']] },
     { name: 'Mercan', cats: ['cross'], art: ['list', '#14a3a8', '#d9ecec'], co: 'Grootan', kind: 'Flutter app', when: '',
       desc: 'A cross-platform app delivered in Flutter.',
-      points: ['Delivered in Flutter alongside 10+ client iOS apps.'], tags: ['Flutter'] },
+      points: ['Developed the app in Flutter for iOS and Android.'], tags: ['Flutter', 'iOS', 'Android'] },
     { name: 'CRM & HRM apps', cats: ['ios'], art: ['list', '#6a5be0', '#e3e1ee'], co: 'Integrass', kind: 'Technical Lead', when: '2013 – 2018',
-      desc: 'Leads, employee records, attendance and leave workflows, designed from scratch.',
-      points: ['Designed and led the company’s CRM and HRM mobile apps.', 'Leads, employee records, attendance and leave workflows over REST APIs.'],
-      tags: ['Objective-C', 'REST', 'Leadership'] },
+      desc: 'Architected and built end to end, single-handed: leads, attendance and leave workflows.',
+      about: 'The company’s CRM and HRM mobile apps. I was the only developer on them, from the architecture to the finished apps.',
+      points: ['Designed the entire architecture on my own.', 'Developed both apps end to end.', 'Customer and lead management, employee records, attendance and leave workflows over REST APIs.', 'Also supported the PHP API configuration behind the apps.'],
+      tags: ['Objective-C', 'REST', 'PHP API', 'Architecture', 'End to end'] },
   ];
 
   const grid = $('#grid'), filters = $('#filters'), dialog = $('#detail');
@@ -90,11 +107,16 @@
     $('#d-art').innerHTML = art(...p.art);
     $('#d-kind').textContent = [p.co, p.kind, p.when].filter(Boolean).join(' · ');
     $('#d-title').textContent = p.name;
+    $('#d-about').textContent = p.about || p.desc;
     $('#d-points').innerHTML = p.points.map((t) => `<li>${t}</li>`).join('');
     $('#d-tags').innerHTML = p.tags.map((t) => `<span>${t}</span>`).join('');
-    const a = $('#d-link');
-    a.hidden = !p.link; a.style.display = p.link ? '' : 'none';
-    if (p.link) a.href = p.link;
+    const links = p.links || [];
+    const store = links.some(([, url]) => url.includes('apps.apple.com'));
+    // App Store and GitHub links show their icon, with the name beside it
+    $('#d-links').innerHTML = links.map(([name, url]) => url.includes('apps.apple.com')
+      ? `<a class="store" href="${url}" target="_blank" rel="noopener" aria-label="${name} on the App Store" title="Open on the App Store"><b><i class="ic" style="--m:url(icons/appstore.svg)"></i></b>${name}</a>`
+      : `<a class="btn solid" href="${url}" target="_blank" rel="noopener"><i class="ic" style="--m:url(icons/github.svg)" aria-hidden="true"></i>${name}</a>`).join('');
+    $('#d-note').hidden = !store;
     root.classList.remove('dot-on');
     dialog.showModal();
     dialog.scrollTop = 0;
@@ -159,8 +181,20 @@
   go(0);
   if (!reduce) setInterval(() => { if (!slider.matches(':hover, :focus-within') && !document.hidden) go(at + 1); }, 4500);
 
-  const clock = () => { $('#clock').textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }).format(new Date()); };
-  clock(); setInterval(clock, 30000);
+  // world clocks; Intl handles daylight saving
+  const zones = $$('.clocks time').map((el) => {
+    const timeZone = el.dataset.tz;
+    return {
+      el, day: el.nextElementSibling,
+      time: new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+      date: new Intl.DateTimeFormat('en-GB', { timeZone, weekday: 'short', day: 'numeric', month: 'short' }),
+    };
+  });
+  const clock = () => {
+    const now = new Date();
+    zones.forEach((z) => { z.el.textContent = z.time.format(now); z.day.textContent = z.date.format(now); });
+  };
+  clock(); setInterval(clock, 1000);
 
   /* ---------- cursor trail of project cards ---------- */
   const stage = $('#stage');
