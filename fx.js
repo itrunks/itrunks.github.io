@@ -196,6 +196,23 @@
   addEventListener('resize', onScroll);
   onScroll();
 
+  /* ---------- journey cards fold up as they enter from below ---------- */
+  const journey = $('.journey'), jCards = $$('.j-card');
+  const fold = () => {
+    if (reduce) return;
+    const base = journey.getBoundingClientRect().top;
+    jCards.forEach((c) => {
+      // measured from layout, so the card's own transform does not feed back
+      const p = Math.min(Math.max((innerHeight - base - c.offsetTop) / (innerHeight * .5), 0), 1);
+      const e = 1 - Math.pow(1 - p, 3);
+      c.style.transform = `rotateX(${((e - 1) * 78).toFixed(2)}deg) translateY(${((1 - e) * 190).toFixed(1)}px) scale(${(.9 + e * .1).toFixed(3)})`;
+      c.style.opacity = (.15 + e * .85).toFixed(3);
+    });
+  };
+  addEventListener('scroll', fold, { passive: true });
+  addEventListener('resize', fold);
+  fold();
+
   /* ---------- light / dark ---------- */
   const themeBtn = $('#theme'), meta = $('meta[name="theme-color"]');
   const stored = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
