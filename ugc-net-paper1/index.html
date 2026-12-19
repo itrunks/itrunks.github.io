@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UGC NET Paper 1 tracker</title>
+<meta name="claude:search" content="A study site for UGC NET December 2026 Paper 1. A side menu moves between an overview, the paper pattern, topic frequency, each exam day's recalled questions with answers, and a 50-question practice set for the 21 December Economics shift that marks answers as you click. It looks like an exam answer sheet, with red answer bubbles on white paper. Also called a question bank, mock test or exam analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#17181c,#eceef2);--soft:light-dark(#5a5f6a,#a3a8b3);--red:light-dark(#c8203a,#ff6b7d);--pink:light-dark(#fde4e7,#3a1a21);--line:light-dark(#e6d3d6,#3a3036);--ok:light-dark(#0f7b4f,#4fd39a);--okbg:light-dark(#dff5ea,#12301f);--nobg:light-dark(#fde4e7,#3a1a21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em}h1{font-size:clamp(32px,5vw,50px);font-weight:800}h2{font-size:clamp(24px,3.2vw,32px);font-weight:800}h3{font-size:19px;font-weight:600}
+p{max-width:70ch}a{color:var(--red)}button{font:inherit;color:inherit}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--soft)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100%}
+.side{background:var(--pink);padding:22px 16px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.side b{display:block;font-size:20px;font-weight:800;line-height:1.1;margin-bottom:4px}
+.side small{color:var(--soft);display:block;margin-bottom:18px}
+.side nav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600}
+.side nav a i{width:14px;height:14px;border:2px solid var(--red);border-radius:50%;flex:none}
+.side nav a[aria-current=page]{background:var(--bg)}.side nav a[aria-current=page] i{background:var(--red)}
+.side nav a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.side h4{margin:16px 10px 4px;font-size:13px;color:var(--soft);font-weight:600}
+.top{display:none}
+main{padding:clamp(20px,4vw,48px) max(16px,4vw);max-width:1240px;width:100%}
+@media(max-width:860px){.app{grid-template-columns:1fr}.side{position:fixed;inset:0 25% 0 0;z-index:5;transform:translateX(-105%);transition:transform .2s;height:100%}.side.open{transform:none;box-shadow:0 0 0 100vmax rgb(0 0 0/.35)}.top{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px}.top button{width:44px;height:44px;display:grid;place-items:center;padding:0;border:2px solid var(--red);border-radius:50%;background:none;color:var(--red)}}
+</style>
+<div class="app">
+<aside class="side" id="side">
+<b>UGC NET Paper 1</b>
+<small>December 2026 · 14–18 Dec shifts and the 21 Dec Economics shift</small>
+<nav id="nav"></nav>
+</aside>
+<div>
+<div class="top"><button id="menu" aria-controls="side" aria-expanded="false" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><span id="crumb"></span></div>
+<main id="view"><h1>UGC NET Paper 1</h1><p>Loading…</p></main>
+</div>
+</div>
+
+<style>
+.lede{font-size:18px;color:var(--soft);max-width:62ch}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-bottom:36px}
+@media(max-width:1000px){.hero{grid-template-columns:1fr}}
+.omr{background:var(--pink);border-radius:14px;padding:18px}
+.omr h3{margin-bottom:10px}
+.row{display:grid;grid-template-columns:minmax(0,9em) auto minmax(0,1fr);gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border:0}.row span{font-weight:600;font-size:14px}.row em{font-style:normal;font-size:13px;color:var(--soft)}
+.bub{display:flex;gap:5px}.bub i{width:18px;height:18px;border:2px solid var(--red);border-radius:50%}.bub i.f{background:var(--red)}
+@media(max-width:500px){.row{grid-template-columns:minmax(0,1fr) auto}.row em{grid-column:1/-1}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}
+.stat{border-top:3px solid var(--ink);padding-top:8px}.stat b{display:block;font-size:34px;font-weight:800;line-height:1}.stat span{font-size:14px;color:var(--soft)}
+.note{border-left:4px solid var(--red);padding:8px 14px;background:var(--pink);border-radius:0 8px 8px 0;margin:16px 0;max-width:80ch}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+.pager a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:22px;text-decoration:none;color:var(--ink);font-weight:600}
+.pager a.nx{background:var(--ink);color:var(--bg)}
+.bars div{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr) 2.5em;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.bars u{display:block;height:14px;background:var(--red);border-radius:7px;text-decoration:none}
+@media(max-width:560px){.bars div{grid-template-columns:minmax(0,1fr) 2.5em}.bars div p{grid-column:1/-1;margin:0}}
+.bars p{margin:0}
+.unit{margin-top:28px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.q .tag{display:inline-block;font-size:13px;color:var(--soft);margin-bottom:4px}
+.q p{margin:.2em 0 .5em}
+.q details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-weight:600;color:var(--red)}
+.q .ans{background:var(--okbg);border-radius:8px;padding:8px 12px}
+.q .warn{background:var(--nobg);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tools button,.tools select{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:22px;background:var(--bg);font-weight:600;font-size:16px}
+.tools button.on{background:var(--ink);color:var(--bg)}
+.opts{display:grid;gap:6px;margin:8px 0}
+.opts button{display:flex;gap:10px;align-items:flex-start;text-align:left;min-height:44px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}
+.opts button i{flex:none;width:20px;height:20px;border:2px solid var(--red);border-radius:50%;margin-top:2px;font-style:normal;font-size:12px;display:grid;place-items:center}
+.opts button.right{border-color:var(--ok);background:var(--okbg)}.opts button.right i{background:var(--ok);border-color:var(--ok)}
+.opts button.wrong{border-color:var(--red);background:var(--nobg)}.opts button.wrong i{background:var(--red)}
+.opts button:disabled{cursor:default;color:var(--ink)}
+.why{font-size:14px;color:var(--soft);margin-top:6px}
+.score{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+@media(max-width:860px){.score{top:61px}}
+.score b{font-size:24px;font-weight:800}
+.passage{background:var(--pink);border-radius:12px;padding:16px 18px;max-width:80ch}
+.passage p{margin:.5em 0}
+.dt td,.dt th{text-align:right}.dt td:first-child,.dt th:first-child{text-align:left}
+ol.steps{padding-left:1.2em}ol.steps li{margin:.4em 0}
+</style>
+
+<script>
+{
+const S={ans:{},route:''};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const UNITS=['Teaching Aptitude','Research Aptitude','Reading Comprehension','Communication','Mathematical Reasoning','Logical Reasoning','Data Interpretation','ICT','People, Development and Environment','Higher Education System'];
+
+const PAGES=[
+ {id:'overview',t:'Overview',g:'Start'},
+ {id:'pattern',t:'Pattern and difficulty',g:'Start'},
+ {id:'topics',t:'Topics that repeat',g:'Start'},
+ {id:'dec14-am',t:'14 Dec · morning',g:'Shifts held'},
+ {id:'dec14-pm',t:'14 Dec · afternoon',g:'Shifts held'},
+ {id:'dec15',t:'15 Dec',g:'Shifts held'},
+ {id:'dec16',t:'16 Dec',g:'Shifts held'},
+ {id:'dec17',t:'17 Dec',g:'Shifts held'},
+ {id:'dec18',t:'18 Dec',g:'Shifts held'},
+ {id:'predict',t:'21 Dec prediction',g:'Your exam'},
+ {id:'practice',t:'Practice set (50 Q)',g:'Your exam'},
+ {id:'plan',t:'48-hour plan',g:'Your exam'},
+ {id:'sources',t:'Sources',g:'More'}
+];
+
+/* Frequency across the 5 shifts with usable detail (14 AM, 14 PM, 15 AM, 16 AM, 17 AM) */
+const FREQ=[
+ ['NEP 2020','Higher Education',5],['Coding-decoding','Maths / Reasoning',5],['Table-based DI','Data Interpretation',5],
+ ['Indian Logic (Vyapti, Anumana, Pramana)','Logical Reasoning',4],['Statistics (SD, CV, t-test)','Research Aptitude',3],
+ ['Hypothesis, Type I/II error','Research Aptitude',3],['Learning theories and thinkers','Teaching Aptitude',3],
+ ['Evaluation types','Teaching Aptitude',3],['Fractions ordering','Mathematical Reasoning',3],['Number and letter series','Mathematical Reasoning',3],
+ ['Speed, time and work','Mathematical Reasoning',3],['Full forms and file types','ICT',3],['Memory and storage','ICT',3],
+ ['Environmental agreements and SDGs','Environment',3],['Pollutants and waste','Environment',3],['Commissions and regulatory bodies','Higher Education',3],
+ ['Validity types','Research Aptitude',2],['Measurement scales (NOIR)','Research Aptitude',2],['Sampling','Research Aptitude',2],
+ ['Barriers to communication','Communication',2],['Non-verbal (chronemics, proxemics)','Communication',2],['Mass media and newspapers','Communication',2],
+ ['Network types and protocols','ICT',2],['Ancient universities','Higher Education',2],['Fallacies, square of opposition','Logical Reasoning',2]
+];
+
+/* Hottest topic per unit and how many of 5 shifts it appeared in */
+const HOT=[[3,'Learning theorists, evaluation types'],[3,'Statistics, Type I/II error'],[5,'One passage every shift'],[2,'Barriers, non-verbal terms'],[5,'Coding, fractions, series'],[4,'Vyapti, Pramanas'],[5,'Tables: %, ratio, average'],[3,'Full forms, memory'],[3,'Protocols, SDGs, waste'],[5,'NEP 2020 every shift']];
+
+/* 14 Dec morning: 46 questions recalled (CareerPower/Adda247 memory-based PDF), paraphrased */
+const D14AM=[
+ [6,'DI · table','Table of boys and girls in schools A–F by mark band (90–95%, 95%+). By what percentage are boys of E+F scoring 95%+ fewer than girls of B+E scoring 90–95%?','About 26% less'],
+ [6,'DI · table','Same table. Difference between school E’s boys in the two mark bands.','110'],
+ [6,'DI · table','Same table. Average number of boys scoring 90–95% across schools A–E.','785'],
+ [6,'DI · table','Same table. Ratio of school C’s boys at 90–95% to its boys at 95%+.','10 : 17'],
+ [6,'DI · table','Same table. Girls of B (90–95%) as a percentage of girls of D (95%+).','28.57%'],
+ [4,'Numerical','Arrange 3/5, 8/17, 5/21 and 4/23 from largest to smallest.','3/5 > 8/17 > 5/21 > 4/23'],
+ [4,'Numerical','A car covers 436 km in 8 hours. Find its speed.','54.5 km/h (436 ÷ 8)'],
+ [4,'Series','Find the next term of a letter-number series.','X15 (as keyed)'],
+ [1,'Match','Match measurement scales (nominal, ordinal, interval, ratio) with examples.','Each scale to its standard example. Key: A-II, B-I, C-IV, D-III'],
+ [1,'Assertion-Reason','A: the coefficient of variation is unit-free. R: explanation given.','Both true, and R explains A (CV = SD ÷ mean, so units cancel)'],
+ [1,'Match','Match sub-types of criterion validity with their descriptions.','Key: A-I, B-II, C-III, D-IV'],
+ [1,'Direct','What defines the pretest–posttest control group design?','Both groups take the pretest and posttest; only the experimental group receives the treatment'],
+ [1,'Match','Match research types with their objectives.','Key: A-III, B-I, C-II, D-IV'],
+ [3,'Match','Match types of communication with their descriptions.','Key: A-II, B-I, C-III, D-IV'],
+ [2,'Passage','Passage on the United Nations. What does the weak response to its COVID appeal reflect?','The UN’s waning influence'],
+ [2,'Passage','What stops the UN becoming a truly global body?','Veto power of the permanent Security Council members'],
+ [2,'Passage','What causes deadlock in the Security Council?','Lack of reform in its power structure'],
+ [2,'Passage','What has power conflict inside the UN led to?','A tepid response to the SDGs'],
+ [2,'Passage','Where does the UN’s ambiguous stance come from?','The tension between multilateralism and national sovereignty'],
+ [4,'Numerical','A fraction’s numerator is 4 less than its denominator. If the numerator falls by 2 and the denominator rises by 1, the denominator becomes 8 times the numerator. Find the fraction.','3/7 (check: 7 − 3 = 4; 8 = 8 × 1)'],
+ [4,'Coding','Encode POWER where each letter becomes the letters before and after it.','OQNPVXDFQS'],
+ [4,'Numerical','At a normal 36 km/h a car arrives on time. The first half of the distance takes 4/5 of the usual time. What speed is needed for the second half?','90 km/h (half the distance in 1/5 of the time = 2.5 × 36)'],
+ [4,'Series','Complete a mixed letter-number series.','E16P (as keyed)'],
+ [4,'Statements','Which are true? A: 5:4 = 125%. B: 3.5 = 250%. C: half of 1% = 0.005. D: 63% of 25/7 = 22.5.','A and C only (3.5 = 350%; 63% of 25/7 = 2.25)'],
+ [5,'Match','Match informal fallacies with examples.','Key: A-II, B-III, C-I, D-IV'],
+ [5,'Match','Match Pramanas with examples.','Key: A-IV, B-III, C-II, D-I'],
+ [5,'Statement I–II','Two statements on Vyapti.','Statement I correct, Statement II incorrect'],
+ [5,'Statements','Which statements about Anumana in Nyaya are correct?','All four'],
+ [6,'DI · table','College programmes table (boys, girls, pass %). Boy-to-girl ratio when equal numbers pass B.A.','3 : 4'],
+ [6,'DI · table','Girls in B.Com, given 200 boys and a 44% pass rate.','50'],
+ [6,'DI · table','Approximate overall pass percentage.','About 69%'],
+ [6,'DI · table','Ratio of passing boys to passing girls in B.C.A.','7 : 2'],
+ [6,'DI · table','Total passing girls if each programme has 90 girls.','351'],
+ [7,'Statements','Statements about the file extensions .7z, .bat and .sys.','Statements 1 and 2 only'],
+ [7,'Sequence','Arrange PAN, LAN, MAN, WAN by coverage, smallest first.','PAN → LAN → MAN → WAN'],
+ [7,'Match','Match SMTP, POP3, IMAP, CC and BCC with their functions.','SMTP sends; IMAP retrieves and stays synced with the server; CC is a visible copy; BCC is a hidden copy','The key gives option (a), which pairs IMAP with “identifies the recipient”. That looks wrong: every option gives POP3 the “synced” item, which belongs to IMAP.'],
+ [7,'Sequence','Order the steps that load a web page.','Enter URL → DNS lookup → connect → send request → server responds → page renders (key D-A-C-E-B-F)'],
+ [7,'Match','Match abbreviations with their full forms.','Key: A-2, B-3, C-1, D-4'],
+ [3,'Direct','What is chronemics?','How the use of time communicates meaning'],
+ [8,'Direct','What was the Montreal Protocol (1987) for?','Protecting the ozone layer by phasing out ozone-depleting substances'],
+ [9,'Statement I–II','I: NEP 2020 aims for 50% GER in higher education by 2035. II: HECI will be a single umbrella regulator, excluding medical and legal education.','Both correct'],
+ [8,'Direct','Full form of POPs.','Persistent Organic Pollutants'],
+ [3,'Direct','How do psychological barriers affect classroom communication?','They bias how the message is interpreted'],
+ [7,'Statements','Which statements about RAM and ROM are true?','B, C and D only'],
+ [8,'Statements','1: NEP 2020 aims for 100% GER by 2030. 2: Ayushman Bharat gives ₹5 lakh cover per family. 3: Mid-Day Meal is the world’s largest school feeding scheme.','Keyed: all three','Statement 1 is true only for school education (pre-school to secondary). For higher education the target is 50% by 2035. Read the wording carefully.'],
+ [9,'Match','Match pre-independence education commissions with their chairpersons.','Key: A-II, B-III, C-I, D-IV (for example Hunter 1882, Raleigh 1902, Sadler 1917, Hartog 1929)']
+];
+
+/* 14 Dec afternoon: 28 recalled questions, paraphrased */
+const D14PM=[
+ [0,'Match','Match educational thinkers with their contributions.','Dewey – learning through experience; Skinner – operant conditioning; Piaget – cognitive development; Vygotsky – zone of proximal development'],
+ [1,'Sequence','Correct order of research steps.','Problem → literature review → hypothesis → design → data collection → analysis → conclusions → report'],
+ [1,'Direct','How does a hypothesis differ from a research question?','A hypothesis is a specific, testable prediction about variables'],
+ [1,'Match','Match research types with their main data techniques.','Ethnographic – participant observation; historical – archives; case study – interviews and documents; experimental – manipulating an independent variable'],
+ [1,'Direct','What is a Type I error?','Rejecting a true null hypothesis'],
+ [3,'Match','Match barrier types with examples.','Semantic – unclear wording; psychological – inattention, prejudging; cultural – slang, differing beliefs; physiological – dyslexia, nerve disorders'],
+ [3,'Direct','What is proxemics?','The study of physical distance between people in interaction'],
+ [4,'Coding','Work out a letter-shift code and apply it to GREEN.','HTHIS (shifts of +1, +2, +3, +4, +5)'],
+ [7,'Direct','An IP address with first octet 192–223 belongs to which class?','Class C'],
+ [7,'Statements','Three statements about processor parameters.','1 and 2 correct; 3 wrong (a chipset is hardware, not software)'],
+ [8,'Match','Match observance days with dates.','World Environment Day – 5 June; World Water Day – 22 March; Earth Day – 22 April; Sustainable Energy Day – 25 Feb (as keyed)'],
+ [9,'Sequence','Arrange ancient universities by founding.','Takshashila → Nalanda → Vikramashila → Jagaddala'],
+ [9,'Direct','NEP 2020’s target year for 50% GER in higher education.','2035'],
+ [4,'Coding','Decode a LAMP / PIKE pattern and apply it to ENVY.','GQST (as keyed)'],
+ [4,'Numerical','Winning margin in a 200 m race.','About 33.33 m (as keyed)'],
+ [4,'Numerical','Solve √x + 8 = 10.','x = 4, so “none of these”','The unofficial key says 92, which is wrong.'],
+ [4,'Numerical','A 25% discount still gives a 25% profit. What is the profit at a 10% discount?','50% (cost = 0.6 × marked price; 0.9 − 0.6 = 0.3 on 0.6)'],
+ [6,'DI · table','Two schools A and B, boys and girls, 2012–2016. Total girls in 2012.','518'],
+ [6,'DI · table','Total girls in 2014.','648'],
+ [6,'DI · table','Boys of B in 2012 as a percentage of girls of A in 2014.','100%'],
+ [6,'DI · table','Ratio of boys in A to boys in B in 2016.','96 : 125'],
+ [6,'DI · table','Average of boys in A (2015) and B (2013).','345'],
+ [4,'Series','Find the missing term: 10, 20, 31, ?, 56, 70.','43 (gaps 10, 11, 12, 13, 14)'],
+ [3,'Statements','Which are cultural barriers in classroom communication?','Language, signs and symbols, stereotypes'],
+ [9,'Sequence','Arrange ancient institutions from east to west.','Vikramashila → Nalanda → Sharada Peeth → Taxila'],
+ [9,'Direct','By 2030, NEP 2020 wants stand-alone teacher education institutions to become…','Multidisciplinary institutions'],
+ [9,'Statements','Which were recommendations of the Radhakrishnan Commission?','Rural universities; research in agriculture, commerce, law, science and technology; student welfare'],
+ [7,'Direct','What does cache memory do?','Stores frequently used data so the CPU can reach it faster']
+];
+
+const DAYS={
+ 'dec15':{h:'15 December: memory theory and a hard passage',lede:'Morning: Education, Social Work, Malayalam, Urdu and others. Afternoon: Management, Physical Education, Sanskrit subjects and others.',
+  am:[['Teaching Aptitude','Memory theories, including Baddeley’s working memory model (a surprise); teaching tools; norm vs criterion; SWAYAM'],['Research Aptitude','Random and cluster sampling, H0 and H1, level of significance, confidence level, Type I and II errors, research steps, ethics'],['Reading Comprehension','One passage, rated difficult'],['Communication','Newspaper chronology, news stories, semiotics'],['Mathematical Reasoning','Averages, time and work, pipes and cisterns (a surprise), coding-decoding, fractions'],['Logical Reasoning','Square of opposition, A-E-I-O statements, informal fallacies, Indian logic, mood and figure'],['Data Interpretation','Calculation-heavy ratio set'],['ICT','PowerPoint shortcuts, CMOS full form, hot vs cold backup, Excel'],['Environment','SDGs, wind energy, hazardous waste, types of earthquake'],['Higher Education','AICTE, NCTE, BCI, PCI matching; university chronology; NEP 2020']],
+  diff:'Paper 1 easy to moderate in both shifts. Good attempts: 38–42 (morning), 37–40 (afternoon).',pm:'Afternoon topic lists published so far repeat a generic template, so they are not shown.'},
+ 'dec16':{h:'16 December: NEP-heavy, with an AI passage',lede:'Morning: Political Science, Japanese, Dogri, Rajasthani and others. Afternoon: Commerce, Defence Studies, Linguistics and others.',
+  am:[['Teaching Aptitude','Learning and assessment; steps of effective problem solving'],['Research Aptitude','Standard deviation, mean deviation, NOIR scales (matching), validity (2–4 questions)'],['Reading Comprehension','Passage on artificial intelligence, rated moderate'],['Communication','No specific topic reported'],['Mathematical Reasoning','Coding-decoding'],['Logical Reasoning','Indian Logic (at least one question)'],['Data Interpretation','Male and female members of a sports club; easy idea, long calculation'],['ICT','Meaning of Wi-Fi; full forms of file types'],['Environment','SDG vs MDG, COP26 and India’s pledge, steps of nuclear fusion'],['Higher Education','Several NEP 2020 questions, ABC ID, online instruction']],
+  diff:'Paper 1 easy to moderate. Good attempts: 38–42 (morning), 38–40 (afternoon).',pm:'Rajasthani is being re-examined on 21 Dec (afternoon) after a technical fault in the Hindi Paper 1 on 16 Dec afternoon.'},
+ 'dec17':{h:'17 December: Maslow, a t-test and more logic',lede:'Morning: English, Spanish, Marathi, Chinese and others. Afternoon: Tamil, Geography, Punjabi, Visual Art and others.',
+  am:[['Teaching Aptitude','Maslow’s hierarchy of needs, teaching methods, learner characteristics, evaluation'],['Research Aptitude','A t-test numerical, sampling, hypothesis, research ethics, thesis writing'],['Reading Comprehension','One passage: theme, inference, vocabulary'],['Communication','Types of communication, mass-communication models and terms, media literacy, culture shock (matching)'],['Mathematical Reasoning','Arranging fractions in ascending order, percentage, ratio, number series'],['Logical Reasoning','Vyapti, Anumana, coding-decoding; more questions than usual'],['Data Interpretation','GDP-based percentages, higher-education table, bar chart'],['ICT','Storage units (MB, GB, TB) in order'],['Environment','Municipal waste'],['Higher Education','NEP 2020, including a question on agriculture education']],
+  diff:'Paper 1 easy to moderate. Good attempts: 37–41 (morning), 38–42 (afternoon). Logical Reasoning and DI took the most time.',pm:'Afternoon: units rated easy to moderate, with statement-based, assertion-reason and matching questions. No topic list yet.'},
+ 'dec18':{h:'18 December: difficulty only so far',lede:'Morning: Hindi, Kannada, Philosophy, French, German and others. Afternoon: Law, Telugu, Mass Communication, Library Science and others.',
+  am:[['Easy','Teaching Aptitude, Communication, ICT, Higher Education'],['Easy to moderate','Research Aptitude, Reading Comprehension, Logical Reasoning, Environment'],['Moderate','Mathematical Reasoning, Data Interpretation']],
+  diff:'Morning Paper 1 easy to moderate; good attempts 38–42. No unit-wise topics or questions have been published yet.',pm:'Afternoon: no Paper 1 review published yet.'}
+};
+
+/* Reading passage written for practice (original) */
+const PASSAGE=`<p>Over the past decade, several developing countries have built what is now called digital public infrastructure: shared, open platforms for identity, payments and data exchange that any bank, start-up or government department can plug into. India’s experience is often cited. A unique digital identity, a real-time payment network and consent-based data sharing were designed as public goods rather than proprietary products, which lowered the cost of reaching small customers long ignored by formal finance.</p><p>Supporters argue that such infrastructure does for the digital economy what roads did for the industrial one: it does not decide where people travel, but it makes the journey cheaper for everyone. Critics accept the analogy but warn that roads can also carry checkpoints. When a single platform records who paid whom and when, the state and large firms gain unusual visibility into private lives. Exclusion is a second worry: a farmer whose fingerprints fail to authenticate may be refused the very benefit the system was built to deliver.</p><p>The lesson is not that public platforms should be avoided, but that their design matters as much as their scale. Strong data-protection law, offline fall-backs and independent grievance redress are not optional extras; they are what turn infrastructure into a public good rather than a public risk.</p>`;
+
+const DT=[['Economics',400,45],['Commerce',500,40],['Physics',250,36],['History',300,60],['English',350,52]];
+
+const AR=['Both A and R are true, and R explains A','Both A and R are true, but R does not explain A','A is true, R is false','A is false, R is true'];
+const ST=['Both statements are true','Both statements are false','Statement I is true, Statement II is false','Statement I is false, Statement II is true'];
+
+/* Practice set: [unit, format, question, options, correct index, explanation, why likely] */
+const P=[
+ [0,'Match','Match List I with List II.<br>A. Abraham Maslow · B. Jerome Bruner · C. Albert Bandura · D. E. L. Thorndike<br>I. Laws of learning (trial and error) · II. Hierarchy of needs · III. Observational learning · IV. Discovery learning',['A-II, B-IV, C-III, D-I','A-II, B-III, C-IV, D-I','A-IV, B-II, C-I, D-III','A-I, B-IV, C-III, D-II'],0,'Maslow – needs hierarchy; Bruner – discovery learning; Bandura – social/observational learning; Thorndike – laws of readiness, exercise and effect.','Thinkers were matched on 14 Dec PM; Maslow was asked on 17 Dec AM.'],
+ [0,'Direct','Which pairing of the level of teaching with its proponent is correct?',['Memory – Herbart; Understanding – Morrison; Reflective – Hunt','Memory – Morrison; Understanding – Herbart; Reflective – Hunt','Memory – Hunt; Understanding – Morrison; Reflective – Herbart','Memory – Herbart; Understanding – Hunt; Reflective – Morrison'],0,'Herbart’s memory level, Morrison’s understanding level and Hunt’s reflective level are the standard trio.','A core syllabus item not yet reported this cycle.'],
+ [0,'Statement I–II','Statement I: A norm-referenced test interprets a score by comparing it with the performance of a peer group.<br>Statement II: A criterion-referenced test ranks learners against one another.',ST,2,'A criterion-referenced test judges each learner against a fixed standard, not against other learners.','Criterion vs norm appeared on 14 Dec AM and 15 Dec AM.'],
+ [0,'Direct','Which of these is NOT a component of Baddeley and Hitch’s working memory model (with Baddeley’s later addition)?',['Phonological loop','Visuospatial sketchpad','Episodic buffer','Sensory register'],3,'The model has a central executive, phonological loop, visuospatial sketchpad and episodic buffer. The sensory register belongs to the Atkinson–Shiffrin model.','Baddeley surprised candidates on 15 Dec AM; memory models can return from a new angle.'],
+ [0,'Assertion-Reason','Assertion (A): Formative evaluation is carried out while teaching is in progress.<br>Reason (R): Its main purpose is to certify the learner’s final achievement.',AR,2,'Certifying final achievement is summative evaluation. Formative evaluation gives feedback during learning.','Evaluation types were asked in 3 of 5 detailed shifts.'],
+ [1,'Direct','In hypothesis testing, a Type II error means:',['Rejecting a true null hypothesis','Failing to reject a false null hypothesis','Rejecting a false null hypothesis','Accepting a true alternative hypothesis'],1,'Type I = rejecting a true H0 (α). Type II = keeping a false H0 (β).','Type I error was asked on 14 Dec PM and 15 Dec AM; its mirror is a natural next question.'],
+ [1,'Match','Match the scale with its example.<br>A. Nominal · B. Ordinal · C. Interval · D. Ratio<br>I. Temperature in °C · II. Jersey numbers of players · III. Weight in kilograms · IV. Rank in class',['A-II, B-IV, C-I, D-III','A-IV, B-II, C-I, D-III','A-II, B-IV, C-III, D-I','A-I, B-IV, C-II, D-III'],0,'Labels only → nominal; order → ordinal; equal intervals, no true zero → interval; true zero → ratio.','NOIR scales were matched on 14 Dec AM and 16 Dec AM.'],
+ [1,'Numerical','Find the population standard deviation of 2, 4, 4, 4, 5, 5, 7, 9.',['1.5','2','2.5','4'],1,'Mean = 5. Squared deviations: 9, 1, 1, 1, 0, 0, 4, 16 = 32. Variance = 32 ÷ 8 = 4. SD = 2.','SD came up on 14 Dec AM and 16 Dec AM; 17 Dec AM had a statistics numerical.'],
+ [1,'Direct','A researcher compares the mean scores of two independent groups of 15 students each; the population SD is unknown. The most suitable test is:',['z-test','Independent-samples t-test','Chi-square test of independence','Pearson’s correlation'],1,'Small samples, unknown population SD and two independent means call for a t-test.','A t-test numerical was reported on 17 Dec AM.'],
+ [1,'Match','Match the type of validity with its meaning.<br>A. Content · B. Construct · C. Concurrent · D. Predictive<br>I. Forecasts future performance · II. Items cover the whole domain · III. Agrees with a criterion measured at the same time · IV. Measures the theoretical trait it claims to',['A-II, B-IV, C-III, D-I','A-IV, B-II, C-I, D-III','A-II, B-III, C-IV, D-I','A-I, B-IV, C-III, D-II'],0,'Concurrent and predictive are the two kinds of criterion validity, split by timing.','Validity types appeared on 14 Dec AM and 16 Dec AM (2–4 questions).'],
+ [2,'Passage','Which best states the central idea of the passage?',['Digital public infrastructure should be avoided because of surveillance risks','Digital public infrastructure can widen access, but only if safeguards are built into its design','Physical roads matter more than digital platforms','Private firms build better infrastructure than governments'],1,'The last paragraph says design matters as much as scale, and names the safeguards.','Every shift has one passage with five questions, led by a main-idea question.'],
+ [2,'Passage','The comparison with roads is used to suggest that digital public infrastructure:',['decides how people use the economy','lowers the cost of taking part without dictating its use','is as old as physical roads','is mainly meant for transport'],1,'Roads do not decide where people travel but make the journey cheaper.','Passages usually test an analogy or the author’s purpose.'],
+ [2,'Passage','Which concern is NOT raised in the passage?',['Surveillance of private transactions','Exclusion when authentication fails','Visibility of private lives to the state and large firms','The high cost of building the platforms'],3,'The passage says the platforms lowered costs; it never calls them expensive to build.','“Not mentioned” items appear in most passage sets.'],
+ [2,'Passage','As used in the passage, “proprietary” most nearly means:',['privately owned','appropriate','temporary','freely shared'],0,'Proprietary products belong to a private owner, unlike public goods.','17 Dec AM reported a vocabulary question in its passage.'],
+ [2,'Passage','Which can be inferred about the author?',['The author opposes public platforms','The author would support such infrastructure if paired with data protection, offline options and grievance redress','The author thinks scale matters more than design','The author believes exclusion cannot be avoided'],1,'The author calls these safeguards what turns infrastructure into a public good.','Inference questions appeared on 14 Dec PM and 17 Dec AM.'],
+ [3,'Match','Match the non-verbal term with what it studies.<br>A. Proxemics · B. Chronemics · C. Kinesics · D. Haptics<br>I. Touch · II. Use of time · III. Body movement and gestures · IV. Use of space and distance',['A-IV, B-II, C-III, D-I','A-II, B-IV, C-I, D-III','A-IV, B-III, C-II, D-I','A-I, B-II, C-III, D-IV'],0,'Proxemics – space; chronemics – time; kinesics – movement; haptics – touch.','Chronemics (14 Dec AM) and proxemics (14 Dec PM) were each asked alone; a combined match is likely.'],
+ [3,'Direct','Which communication model first added the element of “noise”?',['Aristotle’s model','Lasswell’s model','Shannon–Weaver model','Osgood–Schramm model'],2,'Shannon and Weaver (1949) modelled noise in the channel.','Communication models were reported on 17 Dec AM.'],
+ [3,'Direct','Complete Lasswell’s formula: “Who says what, in which channel, to whom, ___?”',['with what effect','with what noise','in which context','with what feedback'],0,'Lasswell (1948): who – says what – in which channel – to whom – with what effect.','Mass-communication models: 17 Dec AM.'],
+ [3,'Match','Match the barrier with the classroom example.<br>A. Semantic · B. Psychological · C. Physical · D. Cultural<br>I. Construction noise outside the room · II. The same gesture means different things in different regions · III. A technical term the students do not know · IV. A student anxious about results misreads a remark',['A-III, B-IV, C-I, D-II','A-IV, B-III, C-I, D-II','A-III, B-I, C-IV, D-II','A-II, B-IV, C-I, D-III'],0,'Word meaning → semantic; state of mind → psychological; environment → physical; shared codes → cultural.','Barriers were matched on 14 Dec PM; psychological barriers on 14 Dec AM.'],
+ [3,'Sequence','Arrange in order, earliest first.<br>A. Experimental TV broadcast from Delhi · B. Hicky’s Bengal Gazette · C. Ramayan serial on Doordarshan · D. Radio Club of Bombay broadcast',['B, D, A, C','D, B, A, C','B, A, D, C','B, D, C, A'],0,'Bengal Gazette 1780 → Radio Club of Bombay 1923 → Delhi TV 1959 → Ramayan 1987.','Newspaper chronology (15 Dec AM) and an early TV serial (14 Dec AM) were both asked.'],
+ [4,'Numerical','Arrange in descending order: 5/8, 7/12, 9/16, 4/7.',['5/8 > 7/12 > 4/7 > 9/16','5/8 > 9/16 > 7/12 > 4/7','7/12 > 5/8 > 4/7 > 9/16','5/8 > 7/12 > 9/16 > 4/7'],0,'Decimals: 0.625, 0.583, 0.571, 0.5625.','Fraction ordering: 14 Dec AM, 15 Dec AM, 17 Dec AM.'],
+ [4,'Numerical','Pipe A fills a tank in 12 hours and pipe B in 15 hours; pipe C empties it in 20 hours. With all three open, how long to fill the tank?',['8 hours','10 hours','12 hours','15 hours'],1,'1/12 + 1/15 − 1/20 = (5 + 4 − 3)/60 = 1/10.','Pipes and cisterns surprised candidates on 15 Dec AM.'],
+ [4,'Numerical','Two successive discounts of 20% and 10% equal a single discount of:',['30%','28%','27%','25%'],1,'0.8 × 0.9 = 0.72, so 28% off.','Discount–profit questions: 14 Dec PM.'],
+ [4,'Coding','If CAT is coded as 24, how is DOG coded?',['24','25','26','27'],2,'Sum of letter positions: C3 + A1 + T20 = 24; D4 + O15 + G7 = 26.','Coding-decoding appeared in all five detailed shifts.'],
+ [4,'Series','Find the next term: 3, 7, 15, 31, 63, ?',['95','125','127','129'],2,'Each term is double the previous plus 1.','Series appeared on 14 Dec AM, 14 Dec PM and 17 Dec AM.'],
+ [5,'Match','Match the Pramana with its meaning.<br>A. Pratyaksha · B. Anumana · C. Upamana · D. Shabda<br>I. Comparison · II. Testimony of a reliable person · III. Perception · IV. Inference',['A-III, B-IV, C-I, D-II','A-IV, B-III, C-II, D-I','A-III, B-I, C-IV, D-II','A-II, B-IV, C-I, D-III'],0,'These are the four Pramanas accepted by Nyaya.','Pramanas were matched on 14 Dec AM.'],
+ [5,'Sequence','Arrange the five members of the Nyaya syllogism in order.',['Pratijna, Hetu, Udaharana, Upanaya, Nigamana','Hetu, Pratijna, Udaharana, Nigamana, Upanaya','Pratijna, Udaharana, Hetu, Upanaya, Nigamana','Udaharana, Pratijna, Hetu, Upanaya, Nigamana'],0,'Proposition → reason → example → application → conclusion.','The five members of Anumana were asked on 14 Dec AM.'],
+ [5,'Direct','In Nyaya, Vyapti is best described as:',['the conclusion of an inference','the invariable concomitance between the hetu and the sadhya','a fallacy of reasoning','perception of a particular object'],1,'Vyapti is the universal relation (where there is smoke, there is fire) that makes inference valid.','Vyapti: 14 Dec AM and 17 Dec AM.'],
+ [5,'Direct','If “All teachers are researchers” is true, then “Some teachers are not researchers” is:',['True','False','Undetermined','Both true and false'],1,'A and O propositions are contradictories: one true means the other is false.','Square of opposition: 15 Dec AM.'],
+ [5,'Direct','In Nyaya, a fallacious reason (a pseudo-hetu) is called:',['Vyapti','Hetvabhasa','Paksha','Upanaya'],1,'Hetvabhasa means “appearance of a reason”; Nyaya lists five kinds.','Hetvabhasa has been reported in recent sessions; not yet confirmed this cycle.'],
+ [6,'DI · table','Total number of girls across the five departments:',['812','832','848','864'],1,'180 + 200 + 90 + 180 + 182 = 832.','Table DI with percentage shares appeared in all five detailed shifts.'],
+ [6,'DI · table','Ratio of boys in Economics to boys in Commerce:',['9 : 10','11 : 15','4 : 5','22 : 25'],1,'Boys: 400 − 180 = 220 and 500 − 200 = 300; 220 : 300 = 11 : 15.','Ratio items appear in nearly every DI set.'],
+ [6,'DI · table','Girls in History as a percentage of girls in Commerce:',['60%','75%','90%','111.1%'],2,'180 ÷ 200 = 90%.','“X as a percentage of Y” was asked on 14 Dec AM and 14 Dec PM.'],
+ [6,'DI · table','Average number of boys per department:',['186.4','193.6','200.2','210.5'],1,'Boys: 220, 300, 160, 120, 168 = 968; 968 ÷ 5 = 193.6.','Averages were asked on 14 Dec AM and PM.'],
+ [6,'DI · table','If Economics enrolment rises by 15% next year with the same share of girls, how many girls will it have?',['180','198','207','213'],2,'400 × 1.15 = 460; 45% of 460 = 207.','Growth-based DI was reported on 17 Dec AM.'],
+ [7,'Sequence','Arrange the storage units from smallest to largest.',['KB < MB < GB < TB < PB','KB < GB < MB < TB < PB','MB < KB < GB < PB < TB','KB < MB < TB < GB < PB'],0,'Each step is 1,024 times the previous.','Storage-unit order was asked on 17 Dec AM.'],
+ [7,'Match','Match the protocol with its role.<br>A. SMTP · B. POP3 · C. IMAP · D. HTTP<br>I. Keeps mail synced on the server across devices · II. Sends outgoing mail · III. Transfers web pages · IV. Downloads mail to one device (port 110)',['A-II, B-IV, C-I, D-III','A-IV, B-II, C-I, D-III','A-II, B-I, C-IV, D-III','A-III, B-IV, C-I, D-II'],0,'SMTP sends; POP3 downloads; IMAP syncs; HTTP serves web pages.','Email protocols and POP3/port 110 were asked on 14 Dec AM.'],
+ [7,'Direct','CMOS stands for:',['Complementary Metal-Oxide Semiconductor','Central Memory Operating System','Computer Memory Output Storage','Complementary Memory Operating Switch'],0,'CMOS is the chip technology behind BIOS settings memory and most modern ICs.','CMOS full form surprised candidates on 15 Dec AM.'],
+ [7,'Assertion-Reason','Assertion (A): ROM is non-volatile memory.<br>Reason (R): ROM keeps its contents when the power is switched off.',AR,0,'Non-volatile means contents survive power loss, which is exactly R.','RAM/ROM was asked on 14 Dec AM; memory on 14 Dec PM and 17 Dec AM.'],
+ [7,'Numerical','The binary number 101101 equals, in decimal:',['41','43','45','53'],2,'32 + 8 + 4 + 1 = 45.','Number systems are in the ICT syllabus and turn up in most sessions.'],
+ [8,'Sequence','Arrange these agreements by year, earliest first.<br>A. Paris Agreement · B. Kyoto Protocol · C. Montreal Protocol · D. Stockholm Convention on POPs',['C, B, D, A','B, C, D, A','C, D, B, A','C, B, A, D'],0,'Montreal 1987 → Kyoto 1997 → Stockholm 2001 → Paris 2015.','Montreal Protocol and POPs (14 Dec AM), COP26 (16 Dec AM).'],
+ [8,'Match','Match the SDG with its theme.<br>A. SDG 4 · B. SDG 6 · C. SDG 7 · D. SDG 13<br>I. Affordable and clean energy · II. Climate action · III. Quality education · IV. Clean water and sanitation',['A-III, B-IV, C-I, D-II','A-IV, B-III, C-I, D-II','A-III, B-I, C-IV, D-II','A-III, B-IV, C-II, D-I'],0,'SDG 4 education, 6 water, 7 energy, 13 climate.','SDGs: 15 Dec AM and 16 Dec AM.'],
+ [8,'Direct','At COP26 in Glasgow, India announced a net-zero emissions target year of:',['2050','2060','2070','2080'],2,'India’s “Panchamrit” pledge set net zero by 2070.','COP26 and India’s commitment: 16 Dec AM.'],
+ [8,'Direct','The Dobson Unit measures:',['Concentration of particulate matter','Total column ozone','Sound intensity','Radioactivity'],1,'One Dobson Unit is a 0.01 mm layer of pure ozone at standard temperature and pressure.','Dobson Unit: 14 Dec AM.'],
+ [8,'Direct','In the waste-management hierarchy, the most preferred option is:',['Landfill','Incineration with energy recovery','Recycling','Prevention or source reduction'],3,'Prevent → reuse → recycle → recover → dispose.','Waste was asked on 14 Dec AM, 15 Dec AM and 17 Dec AM.'],
+ [9,'Direct','NEP 2020’s Gross Enrolment Ratio target for higher education is:',['50% by 2030','50% by 2035','100% by 2035','60% by 2040'],1,'50% by 2035 for higher education; 100% by 2030 is the school target.','The GER target was asked on 14 Dec AM and PM.'],
+ [9,'Match','Match the commission with its chairperson.<br>A. University Education Commission (1948–49) · B. Secondary Education Commission (1952–53) · C. Education Commission (1964–66) · D. National Knowledge Commission (2005)<br>I. D. S. Kothari · II. Sam Pitroda · III. S. Radhakrishnan · IV. A. Lakshmanaswami Mudaliar',['A-III, B-IV, C-I, D-II','A-IV, B-III, C-I, D-II','A-III, B-I, C-IV, D-II','A-I, B-IV, C-III, D-II'],0,'Radhakrishnan, Mudaliar, Kothari and Pitroda in that order.','Commissions and chairs: 14 Dec AM and PM.'],
+ [9,'Direct','Under the proposed Higher Education Commission of India, which vertical handles accreditation?',['NHERC','NAC','HEGC','GEC'],1,'NHERC regulates, NAC accredits, HEGC funds and GEC sets standards.','HECI was asked on 14 Dec AM.'],
+ [9,'Statement I–II','Statement I: The Academic Bank of Credits stores credits earned from recognised institutions digitally.<br>Statement II: It supports multiple entry and exit by letting earned credits be carried forward.',ST,0,'Both describe the ABC as set up under NEP 2020.','ABC ID was asked on 16 Dec AM.'],
+ [9,'Direct','NEP 2020 aims to raise public investment in education to:',['4% of GDP','5% of GDP','6% of GDP','8% of GDP'],2,'NEP 2020 reaffirms the 6% of GDP target.','NEP appeared in every detailed shift; this number suits an Economics shift too.']
+];
+
+const nav=$('nav'),view=$('view');
+let lastG='';
+nav.innerHTML=PAGES.map(p=>{const h=p.g!==lastG?`<h4>${p.g}</h4>`:'';lastG=p.g;return h+`<a href="#${p.id}" data-id="${p.id}"><i></i>${p.t}</a>`}).join('');
+
+function pager(id){const i=PAGES.findIndex(p=>p.id===id),a=PAGES[i-1],b=PAGES[i+1];return `<div class="pager">${a?`<a href="#${a.id}">← ${a.t}</a>`:'<span></span>'}${b?`<a class="nx" href="#${b.id}">${b.t} →</a>`:''}</div>`}
+
+function qlist(arr,label){
+ const by=UNITS.map((u,i)=>({u,i,q:arr.map((x,k)=>[x,k]).filter(([x])=>x[0]===i)})).filter(g=>g.q.length);
+ return `<div class="tools"><button id="openall">Show all answers</button><button id="closeall">Hide all answers</button></div>`+
+ by.map(g=>`<section class="unit"><h3>${g.u} · ${g.q.length}</h3>`+g.q.map(([x,k])=>`<div class="q"><span class="tag">Q${k+1} · ${esc(x[1])}</span><p>${esc(x[2])}</p><details><summary>Answer</summary><div class="ans">${esc(x[3])}</div>${x[4]?`<div class="warn">Check: ${esc(x[4])}</div>`:''}</details></div>`).join('')+`</section>`).join('');
+}
+
+function overview(){
+ return `<div class="hero"><div><h1>Paper 1 has not changed shape all week</h1><p class="lede">Ten shifts from 14 to 18 December used the same 10 × 5 paper at easy-to-moderate difficulty. NEP 2020, coding-decoding and table DI turned up in every shift with usable detail. Your Economics paper is on 21 December, 9:00 AM.</p>
+ <div class="stats"><div class="stat"><b>50</b><span>questions, 2 marks each, no negative marking</span></div><div class="stat"><b>36–42</b><span>good attempts reported per shift</span></div><div class="stat"><b>74</b><span>recalled questions with answers on this site</span></div></div>
+ <div class="note">Everything here comes from candidates’ memory-based recall published by coaching sites. NTA has not released the papers or answer keys.</div></div>
+ <div class="omr"><h3>The answer sheet: 5 bubbles per unit, filled by how often the hottest topic repeated</h3>${UNITS.map((u,i)=>`<div class="row"><span>${u}</span><span class="bub">${[0,1,2,3,4].map(j=>`<i class="${j<HOT[i][0]?'f':''}"></i>`).join('')}</span><em>${HOT[i][1]}</em></div>`).join('')}</div></div>
+ <h2>What to do with this site</h2><ol class="steps"><li>Read <a href="#pattern">the pattern</a> and <a href="#topics">the repeating topics</a>.</li><li>Go through the <a href="#dec14-am">74 recalled questions</a> from 14 December with answers.</li><li>Check <a href="#predict">what to expect on 21 December</a>.</li><li>Take the <a href="#practice">50-question practice set</a>, which marks each answer as you click.</li></ol>`;
+}
+
+function pattern(){
+ const fm=[['DI calculations (table sets)',15],['Match List I with List II',13],['Other numerical, coding, series',13],['Direct one-line',13],['Statement-based',9],['Passage',5],['Sequence / arrange in order',5],['Assertion-Reason',1]];
+ const df=[['Teaching Aptitude','Easy','Low','15 Dec AM: moderate'],['Research Aptitude','Easy–moderate','Low–moderate','15 Dec AM: moderate'],['Reading Comprehension','Easy','Moderate','15 Dec AM: difficult; 16 Dec AM: moderate'],['Communication','Easy','Low',''],['Mathematical Reasoning','Moderate','High',''],['Logical Reasoning','Moderate','Moderate–high','17 Dec AM: longer than usual'],['Data Interpretation','Easy–moderate','Moderate–high','14 Dec AM: very easy; 17–18 Dec: moderate'],['ICT','Easy','Low',''],['People, Development and Environment','Easy–moderate','Low–moderate',''],['Higher Education System','Easy–moderate','Low','']];
+ return `<h1>Ten units, five questions each, one hour</h1><p class="lede">Paper 1 carries 100 of the 300 marks and shares one 3-hour sitting with Paper 2. Most candidates finished it in about 60 minutes.</p>
+ <h2>Question formats in the 74 recalled questions (14 Dec)</h2><p>Matching was the commonest non-numerical format; pure one-line questions were under a fifth.</p>
+ <div class="bars">${fm.map(([a,n])=>`<div><p>${a}</p><u style="width:${n/15*100}%"></u><b>${n}</b></div>`).join('')}</div>
+ <h2 style="margin-top:32px">Difficulty by unit</h2><div class="scroll"><table class="stack"><thead><tr><th>Unit</th><th>Usual difficulty</th><th>Time</th><th>Exceptions</th></tr></thead><tbody>${df.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <div class="note">Unofficial keys contain mistakes: on 14 Dec PM the key gives 92 for √x + 8 = 10 (the answer is 4), and the 14 Dec AM email-protocol match pairs IMAP wrongly. Check before you trust a key.</div>`;
+}
+
+function topics(){
+ return `<h1>NEP, coding and table DI came every time</h1><p class="lede">Each bar counts how many of the five shifts with detailed reports (14 AM, 14 PM, 15 AM, 16 AM, 17 AM) asked the topic. Every unit always has five questions; what repeats is the topic inside the unit.</p>
+ <div class="bars">${FREQ.map(([t,u,n])=>`<div><p><b>${t}</b><br><span style="color:var(--soft)">${u}</span></p><u style="width:${n/5*100}%"></u><b>${n}/5</b></div>`).join('')}</div>`;
+}
+
+function day(id){
+ const d=DAYS[id];
+ const isDiff=id==='dec18';
+ return `<h1>${d.h}</h1><p class="lede">${d.lede}</p><div class="note">${d.diff}</div>
+ <h2>${isDiff?'Morning shift: difficulty by unit':'Morning shift: what was asked, unit by unit'}</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>${isDiff?'Difficulty':'Unit'}</th><th>${isDiff?'Units':'Topics reported'}</th></tr></thead><tbody>${d.am.map(([a,b])=>`<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join('')}</tbody></table></div>
+ <h2 style="margin-top:28px">Afternoon shift</h2><p>${d.pm}</p>
+ <p>Full memory-based PDFs for 15–17 December are listed on <a href="https://www.adda247.com/teaching-jobs-exam/ugc-net-december-exam-question-papers-2026/">Adda247’s question paper page</a>. They could not be read for this site, so only topic reports are shown here.</p>`;
+}
+
+function predict(){
+ const rows=[['Teaching Aptitude','Learning theorists, criterion vs norm, formative vs summative, memory models','Levels of teaching, Bloom’s taxonomy, adolescent learners','Easy'],['Research Aptitude','Type I/II error, scales, validity, sampling, an SD or t-test numerical','Action and ex post facto research, ethics, APA','Easy–moderate'],['Reading Comprehension','One passage: main idea, inference, vocabulary','Technology, environment or global institutions','Easy–moderate'],['Communication','Barriers, non-verbal terms, mass media','Shannon–Weaver, Lasswell, Indian media history','Easy'],['Mathematical Reasoning','Coding, fractions, series, speed-time-work, discounts','Pipes and cisterns, ages, interest','Moderate, slow'],['Logical Reasoning','Pramanas, Vyapti, five-member syllogism, square of opposition, fallacies','Hetvabhasa, Venn diagrams, analogies','Moderate'],['Data Interpretation','One or two table sets: %, ratio, average, growth','Bar or pie chart','Easy–moderate'],['ICT','Storage, protocols, network types, full forms','Binary numbers, SWAYAM, NDL, Shodhganga','Easy'],['People, Development and Environment','Protocols with years, SDGs, COP and net zero, waste','Disasters, renewable targets, observance days','Easy–moderate'],['Higher Education System','NEP 2020 (2–3 questions), commissions, regulators, ancient universities','ABC, HECI verticals, 6% of GDP target','Easy–moderate']];
+ return `<h1>Expect the same paper on 21 December</h1><p class="lede">The morning shift (9:00 AM–12:00 noon) sits Economics with Environmental Sciences, Anthropology, Hindu Studies and others. Paper 1 is common to all of them. Aim for 40+ out of 50.</p>
+ <div class="stats"><div class="stat"><b>10 × 5</b><span>units × questions, unchanged all week</span></div><div class="stat"><b>2–3</b><span>NEP 2020 questions to expect</span></div><div class="stat"><b>40+</b><span>target correct answers</span></div></div>
+ <p>NTA rarely repeats a question word for word, but it returns to the same topics from a new angle. Economics candidates should treat DI and Research Aptitude statistics as sure marks.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Unit</th><th>Likely to return</th><th>Not yet asked much</th><th>Difficulty</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div>
+ <div class="note">This is a prediction from the pattern of earlier shifts, not leaked material. The middle column follows reported trends; the third is a judgement from the syllabus.</div>`;
+}
+
+let filt=-1;
+function practice(){
+ const n=Object.keys(S.ans).length,c=Object.entries(S.ans).filter(([k,v])=>P[k][4]===v).length;
+ const opts=['All units',...UNITS].map((u,i)=>`<option value="${i-1}"${i-1===filt?' selected':''}>${u}</option>`).join('');
+ const list=P.map((q,k)=>[q,k]).filter(([q])=>filt<0||q[0]===filt);
+ const L='abcd';
+ const card=([q,k])=>{const a=S.ans[k];const done=a!==undefined;
+  return `<div class="q" id="pq${k}"><span class="tag">P${k+1} · ${UNITS[q[0]]} · ${q[1]}</span>${q[0]===6&&(k===30)?'':''}<p>${q[2]}</p><div class="opts">${q[3].map((o,i)=>`<button data-k="${k}" data-i="${i}" ${done?'disabled':''} class="${done&&i===q[4]?'right':done&&i===a?'wrong':''}"><i>${L[i]}</i><span>${esc(o)}</span></button>`).join('')}</div>${done?`<div class="ans">${a===q[4]?'Correct. ':'Answer: ('+L[q[4]]+'). '}${esc(q[5])}</div><div class="why">Why it may come: ${esc(q[6])}</div>`:''}</div>`};
+ const rc=list.filter(([q])=>q[0]===2),di=list.filter(([q])=>q[0]===6),rest=list;
+ let html='';
+ rest.forEach(x=>{
+  if(x[1]===10)html+=`<h3 style="margin-top:24px">Read the passage, then answer P11–P15</h3><div class="passage">${PASSAGE}</div><p style="font-size:13px;color:var(--soft)">Practice passage written for this site.</p>`;
+  if(x[1]===30)html+=`<h3 style="margin-top:24px">Students in five departments of a university (practice data), for P31–P35</h3><div class="scroll"><table class="dt"><thead><tr><th>Department</th><th>Total students</th><th>Girls (%)</th></tr></thead><tbody>${DT.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>`;
+  html+=card(x)});
+ return `<h1>50 practice questions in the patterns asked this week</h1><p class="lede">Five per unit, written for this site from the topics and formats reported on 14–18 December. Click an option to check it; the explanation and the reason it may come up appear below.</p>
+ <div class="score"><span><b>${c}</b> correct of <b>${n}</b> answered · ${P.length-n} left</span><span class="tools" style="margin:0"><select id="filt" aria-label="Filter by unit">${opts}</select><button id="reset">Reset answers</button></span></div>${html}`;
+}
+
+function plan(){
+ return `<h1>Two days: NEP first, logic second, then one mock</h1><p class="lede">Use the remaining time on the topics that kept coming back. Nothing new.</p>
+ <h2>Before the exam</h2><ol class="steps"><li><b>19 Dec evening.</b> NEP 2020: GER targets, 5+3+3+4, ABC, three-language formula, vocational education, HECI verticals, 6% of GDP. Commissions with years and chairs; regulators.</li><li><b>20 Dec morning.</b> Indian Logic: Vyapti, five members of the syllogism, six Pramanas, Hetvabhasa. Square of opposition; inductive vs deductive.</li><li><b>20 Dec afternoon.</b> Research Aptitude: validity types, sampling, hypothesis, Type I and II errors, NOIR scales, SD and t-test.</li><li><b>20 Dec evening.</b> Environment (SDGs, COP, Paris, IPCC, protocols with years, waste) and ICT (full forms, storage, protocols).</li><li><b>20 Dec night.</b> The <a href="#practice">practice set</a> in 60 minutes. Review only what you got wrong.</li></ol>
+ <h2>In the hall: Paper 1 in 50–60 minutes</h2><ol class="steps"><li>ICT, Communication, Higher Education, Teaching Aptitude: about 15 minutes.</li><li>Reading Comprehension, Research Aptitude, Environment: about 15 minutes.</li><li>DI, Mathematical Reasoning, Logical Reasoning: about 25 minutes.</li><li>No negative marking: answer every question, then move to Economics Paper 2.</li></ol>`;
+}
+
+function sources(){
+ const s=[['CareerPower – 14 Dec morning memory-based Paper 1 (PDF)','https://www.careerpower.in/blog/wp-content/uploads/2026/12/15120830/UGC-NET-Paper-1-Memory-Based-Paper-14-Dec-2026-Shift-1-English.pdf'],['CareerPower – 14 Dec afternoon memory-based Paper 1 (PDF)','https://www.careerpower.in/blog/wp-content/uploads/2026/12/15120839/UGC-NET-Paper-1-Memory-Based-Paper-14-Dec-2026-Shift-2-English.pdf'],['Adda247 – memory-based papers, 14–17 Dec','https://www.adda247.com/teaching-jobs-exam/ugc-net-december-exam-question-papers-2026/'],['Adda247 – 14 Dec morning analysis','https://www.adda247.com/teaching-jobs-exam/ugc-net-exam-analysis-2026-starts-for-1st-shift-14th-dec/'],['Adda247 – 14 Dec afternoon analysis','https://www.adda247.com/teaching-jobs-exam/ugc-net-2nd-shift-exam-analysis-14th-dec-2026/'],['Adda247 – 15 Dec analysis','https://www.adda247.com/teaching-jobs-exam/ugc-net-exam-analysis-15-december-2026-shift-1/'],['Adda247 – 16 Dec analysis','https://www.adda247.com/teaching-jobs-exam/ugc-net-exam-analysis-2026-16-december/'],['Adda247 – 17 Dec analysis','https://www.adda247.com/teaching-jobs-exam/ugc-net-exam-analysis-2026-out/'],['Testbook – live analysis','https://testbook.com/news/ugc-net-exam-analysis-december-2026/'],['Prepp – 14 Dec analysis','https://prepp.in/news/e-510-ugc-net-exam-december-2026-analysis-december-14-shift-wise-paper-analysis-difficulty-level'],['KollegeApply – 15 Dec analysis','https://news.kollegeapply.com/news/ugc-net-day-2-exam-analysis-2026-for-december-15'],['KollegeApply – 18 Dec analysis','https://news.kollegeapply.com/news/ugc-net-18-december-exam-analysis-2026'],['Careers360 – subject-wise schedule','https://news.careers360.com/ugc-net-december-2026-subject-wise-exam-dec-14-schedule-dates-nta-nic-in-jrf-phd-admissions'],['Shiksha – revised 21 Dec schedule','https://www.shiksha.com/news/sarkari-exams-ugc-net-dec-2026-exam-schedule-revised-for-dec-21-check-updated-subject-list-shift-timing-blogId-249700']];
+ return `<h1>Where this comes from</h1><p class="lede">Unofficial analyses and memory-based papers, checked on 19 December 2026. Recalled questions are paraphrased; practice questions and the passage were written for this site.</p><ul>${s.map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('')}</ul>`;
+}
+
+const R={overview,pattern,topics,'dec14-am':()=>`<h1>14 Dec morning: 46 recalled questions</h1><p class="lede">History, Pali, Prakrit, Comparative Literature, Public Administration, Music and Psychology. Paper 1 rated easy; good attempts 38–42. Questions are paraphrased from the memory-based paper, grouped by unit.</p>`+qlist(D14AM),
+ 'dec14-pm':()=>`<h1>14 Dec afternoon: 28 recalled questions</h1><p class="lede">Computer Science, Persian, Russian, Bengali, Home Science and Population Studies. Good attempts 36–40. The memory-based paper also printed a box-stacking puzzle set four times with no key; it looks like a template error and is left out.</p>`+qlist(D14PM),
+ dec15:()=>day('dec15'),dec16:()=>day('dec16'),dec17:()=>day('dec17'),dec18:()=>day('dec18'),predict,practice,plan,sources};
+
+function show(){
+ let id=location.hash.slice(1);if(!R[id])id='overview';S.route=id;
+ view.innerHTML=R[id]()+pager(id);
+ for(const a of nav.querySelectorAll('a'))a.toggleAttribute('aria-current',a.dataset.id===id),a.dataset.id===id&&a.setAttribute('aria-current','page');
+ $('crumb').textContent=PAGES.find(p=>p.id===id).t;
+ $('side').classList.remove('open');$('menu').setAttribute('aria-expanded','false');$('menu').setAttribute('aria-label','Open menu');
+}
+function rerender(keep){const y=scrollY;view.innerHTML=R[S.route]()+pager(S.route);if(keep)scrollTo(0,y)}
+
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});
+$('menu').addEventListener('click',()=>{const o=$('side').classList.toggle('open');$('menu').setAttribute('aria-expanded',o);$('menu').setAttribute('aria-label',o?'Close menu':'Open menu')});
+view.addEventListener('click',e=>{
+ const b=e.target.closest('.opts button');
+ if(b&&!b.disabled){S.ans[b.dataset.k]=+b.dataset.i;rerender(true);return}
+ if(e.target.id==='openall')view.querySelectorAll('details').forEach(d=>d.open=true);
+ if(e.target.id==='closeall')view.querySelectorAll('details').forEach(d=>d.open=false);
+ if(e.target.id==='reset'){S.ans={};rerender(false)}
+});
+view.addEventListener('change',e=>{if(e.target.id==='filt'){filt=+e.target.value;rerender(false)}});
+addEventListener('claude:export',e=>e.detail.setRows('#view',P.map((q,k)=>({No:'P'+(k+1),Unit:UNITS[q[0]],Format:q[1],Question:q[2].replace(/<br>/g,' '),Options:q[3].join(' | '),Answer:q[3][q[4]],Explanation:q[5],Why:q[6]}))));
+
+const start=d=>{if(d&&d.ans)S.ans=d.ans;show()};
+window.claude?.hot?.snapshot?.(()=>({ans:S.ans}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
